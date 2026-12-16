@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EZO Story - شحن فري فاير</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #f8fafc;
+      padding: 16px;
+      /* خلفية بصورة bg.jpg مع طبقة تعتيم لحماية وضوح النص */
+      background-color: #0b0f19;
+      background-image: linear-gradient(rgba(11, 15, 25, 0.80), rgba(11, 15, 25, 0.88)), url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    .bg-btn {
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.92), rgba(109, 40, 217, 0.92));
+      padding: 22px 18px;
+      border-radius: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.35);
+      backdrop-filter: blur(4px);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .step-label {
+      font-size: 14px;
+      color: #e2e8f0;
+      margin: 14px 0 8px;
+      font-weight: bold;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pkg-card {
+      background: rgba(22, 30, 49, 0.9);
+      border: 2px solid #29354d;
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+    }
+    .pkg-card.active {
+      border-color: #38bdf8;
+      background: rgba(16, 42, 67, 0.95);
+    }
+    .pkg-tag {
+      font-size: 11px;
+      background: #f59e0b;
+      color: #0b0f19;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .pkg-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .pkg-price {
+      font-size: 14px;
+      font-weight: bold;
+      color: #34d399;
+    }
+    .box {
+      background: rgba(22, 30, 49, 0.92);
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #29354d;
+      margin-bottom: 14px;
+      backdrop-filter: blur(4px);
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: rgba(11, 15, 25, 0.95);
+      color: #ffffff;
+      font-size: 15px;
+    }
+    .payment-card {
+      background: rgba(22, 30, 49, 0.92);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(4px);
+    }
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .acc-method {
+      font-size: 13px;
+      color: #38bdf8;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .acc-number {
+      font-size: 18px;
+      font-weight: bold;
+      color: #ffffff;
+      direction: ltr;
+      text-align: right;
+    }
+    .acc-holder {
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-top: 6px;
+    }
+    .copy-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:active {
+      background: #1d4ed8;
+    }
+    .copy-status {
+      font-size: 12px;
+      color: #34d399;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+    .receipt-box {
+      border: 2px dashed #475569;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(11, 15, 25, 0.9);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .receipt-box input[type="file"] {
+      display: none;
+    }
+    .receipt-label {
+      color: #38bdf8;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .receipt-hint {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    #receiptPreview {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+      border: 1px solid #334155;
+    }
+    .summary {
+      background: rgba(11, 15, 25, 0.92);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+      border-right: 4px solid #f59e0b;
+    }
+    .btn-order {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-order:active {
+      background: #16a34a;
+    }
+    .error {
+      color: #f87171;
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 12px;
+      line-height: 1.6;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- زر تجربة تغيير خلفية الموقع -->
+    <div class="top-bar">
+      <input type="file" id="bgPicker" accept="image/*" style="display:none" onchange="changeBackground(event)">
+      <button type="button" class="bg-btn" onclick="document.getElementById('bgPicker').click()">🖼️ تغيير خلفية الموقع</button>
+    </div>
+
+    <!-- رأس المتجر -->
+    <div class="hero">
+      <div class="badge">شحن فوري وآمن بالـ ID</div>
+      <h1>EZO Story</h1>
+      <p>شحن جواهر وعضويات فري فاير بأسرع تنفيذ</p>
+    </div>
+
+    <!-- الخطوة 1: اختيار الباقة أو العضوية -->
+    <div class="step-label">1. اختر الباقة أو العضوية:</div>
+    <div class="packages-grid" id="packagesContainer"></div>
+
+    <!-- الخطوة 2: بيانات التحويل البنكي -->
+    <div class="step-label">2. حوّل المبلغ إلى حساب بنكك:</div>
+    <div class="payment-card">
+      <div class="acc-method">بنك الخرطوم - تطبيق بنكك (Bankak)</div>
+      <div class="payment-row">
+        <div>
+          <div class="acc-number" id="accNumberText">9062581</div>
+          <div class="acc-holder">الاسم: <b>المعز احمد عبدالله اسحق</b></div>
+        </div>
+        <button type="button" class="copy-btn" onclick="copyAccountNumber()">نسخ الرقم</button>
+      </div>
+      <div class="copy-status" id="copyStatus"></div>
+    </div>
+
+    <!-- الخطوة 3: بيانات العميل وإشعار التحويل -->
+    <div class="step-label">3. أدخل بياناتك وأرفق إشعار التحويل:</div>
+    <div class="box">
+      <label for="playerId">معرّف اللاعب (Player ID) في فري فاير:</label>
+      <input type="number" id="playerId" placeholder="اكتب الـ ID بدقة...">
+
+      <label for="clientWhatsapp">رقم واتساب العميل (للتواصل والتأكيد):</label>
+      <input type="tel" id="clientWhatsapp" placeholder="مثال: 0912345678">
+
+      <label>صورة إشعار التحويل (بنكك):</label>
+      <div class="receipt-box" onclick="document.getElementById('receiptInput').click()">
+        <input type="file" id="receiptInput" accept="image/*" onchange="previewReceipt(event)">
+        <div class="receipt-label" id="receiptLabelText">+ اضغط هنا لاختيار صورة إشعار التحويل</div>
+        <div class="receipt-hint">اختر لقطة الشاشة (Screenshot) لإشعار التحويل</div>
+        <img id="receiptPreview" alt="معاينة الإشعار">
+      </div>
+
+      <div class="summary" id="summaryBox"></div>
+      <div class="error" id="errorText"></div>
+
+      <button class="btn-order" onclick="sendToWhatsApp()">إرسال الطلب وإشعار التحويل عبر واتساب</button>
+    </div>
+
+    <div class="footer-note">
+      EZO Story — عند الضغط على زر الإرسال سيفتح واتساب؛ أرسل الرسالة وأرفق صورة الإشعار ليتم الشحن فوراً.
+    </div>
+  </div>
+
+  <script>
+    // رقم واتساب المتجر الخاص بك
+    const MY_WHATSAPP = "249115400870";
+    const BANKAK_NUMBER = "9062581";
+
+    // الباقات والعضويات
+    const packages = [
+      { title: "عضوية أسبوعية", price: 16000, tag: "عضوية" },
+      { title: "عضوية شهرية", price: 95000, tag: "عضوية" },
+      { title: "100 جوهرة", price: 11500, tag: "جواهر" },
+      { title: "200 جوهرة", price: 23000, tag: "جواهر" },
+      { title: "400 جوهرة", price: 46000, tag: "جواهر" },
+      { title: "1040 جوهرة", price: 115000, tag: "جواهر" },
+      { title: "2200 جوهرة", price: 235000, tag: "جواهر" }
+    ];
+
+    let selectedPkg = packages[0];
+    let hasReceipt = false;
+
+    function changeBackground(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.body.style.backgroundImage =
+            `linear-gradient(rgba(11, 15, 25, 0.78), rgba(11, 15, 25, 0.86)), url('${e.target.result}')`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function renderPackages() {
+      const container = document.getElementById("packagesContainer");
+      container.innerHTML = "";
+
+      packages.forEach((pkg) => {
+        const card = document.createElement("div");
+        card.className = "pkg-card" + (pkg.title === selectedPkg.title ? " active" : "");
+        card.innerHTML = `
+          <div class="pkg-tag">${pkg.tag}</div>
+          <div class="pkg-title">${pkg.title}</div>
+          <div class="pkg-price">${pkg.price.toLocaleString()} جنيه</div>
+        `;
+        card.onclick = () => {
+          selectedPkg = pkg;
+          renderPackages();
+        };
+        container.appendChild(card);
+      });
+
+      renderSummary();
+    }
+
+    function copyAccountNumber() {
+      const statusEl = document.getElementById("copyStatus");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(BANKAK_NUMBER).then(() => {
+          statusEl.innerText = "تم نسخ رقم حساب بنكك (9062581) بنجاح!";
+        }).catch(() => {
+          fallbackCopy(BANKAK_NUMBER, statusEl);
+        });
+      } else {
+        fallbackCopy(BANKAK_NUMBER, statusEl);
+      }
+    }
+
+    function fallbackCopy(text, statusEl) {
+      const temp = document.createElement("input");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      statusEl.innerText = "تم نسخ رقم حساب بنكك (9062581) بنجاح!";
+    }
+
+    function previewReceipt(event) {
+      const file = event.target.files[0];
+      const preview = document.getElementById("receiptPreview");
+      const label = document.getElementById("receiptLabelText");
+
+      if (file) {
+        hasReceipt = true;
+        label.innerText = "تم اختيار الإشعار: " + file.name;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function renderSummary() {
+      document.getElementById("summaryBox").innerHTML =
+        `المتجر: <b>EZO Story</b><br>` +
+        `الطلب المختار: <b>${selectedPkg.title}</b><br>` +
+        `المبلغ المطلوب تحويله: <b>${selectedPkg.price.toLocaleString()} جنيه</b><br>` +
+        `التحويل إلى: <b>بنكك (9062581 - المعز احمد عبدالله اسحق)</b>`;
+    }
+
+    function sendToWhatsApp() {
+      const playerId = document.getElementById("playerId").value.trim();
+      const clientWa = document.getElementById("clientWhatsapp").value.trim();
+      const errorBox = document.getElementById("errorText");
+
+      if (!playerId && !clientWa) {
+        errorBox.innerText = "الرجاء إدخال الـ ID الخاص باللاعب أو رقم واتساب العميل.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      if (!hasReceipt) {
+        errorBox.innerText = "الرجاء إرفاق صورة إشعار التحويل (بنكك) أولاً.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      errorBox.style.display = "none";
+
+      const idText = playerId ? playerId : "لم يُكتب";
+      const waText = clientWa ? clientWa : "لم يُكتب";
+
+      const message =
+        `🔔 *طلب شحن جديد - EZO Story*%0A` +
+        `• الباقة: ${selectedPkg.title}%0A` +
+        `• المبلغ المحوّل: ${selectedPkg.price.toLocaleString()} جنيه%0A` +
+        `• ID اللاعب: ${idText}%0A` +
+        `• واتساب العميل: ${waText}%0A` +
+        `• الحساب المحوّل إليه: 9062581 (المعز احمد عبدالله اسحق)%0A` +
+        `• حالة الإشعار: مرفق في الرسالة التالية 👇`;
+
+      window.open(`https://wa.me/${MY_WHATSAPP}?text=${message}`, "_blank");
+    }
+
+    renderPackages();
+  </script>
+
+</body>
+</html>
