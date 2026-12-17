@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EZO Story</title>
+  <title>EZO STOR</title>
   <style>
     :root {
       --crimson: #b91c3c;
@@ -166,7 +166,7 @@
 </head>
 <body>
   <header>
-    <div class="brand">EZO Story</div>
+    <div class="brand">EZO STOR</div>
     <nav>
       <a href="#/shop-zone">المتجر</a>
     </nav>
@@ -216,7 +216,7 @@
 
     <!-- لوحة الإدارة بعد التحقق من كلمة السر -->
     <section id="view-admin-vault" class="card hidden">
-      <h2>لوحة إدارة EZO Story</h2>
+      <h2>لوحة إدارة EZO STOR</h2>
       <p class="hint">تم التحقق بنجاح. يمكنك الآن إدارة المتجر والطلبات.</p>
       <button class="btn-secondary" onclick="handleAdminLogout()">تسجيل الخروج</button>
     </section>
@@ -224,9 +224,11 @@
 
   <script>
     const EMAILJS_SERVICE_ID = "service_qjdw82r";
-    const EMAILJS_TEMPLATE_ID = "Template_44zzryj";
+    const EMAILJS_TEMPLATE_ID = "template_44zzryj";
     const ADMIN_SECRET = "Almoez125$";
-    const ADMIN_AUTH_KEY = "ezo_story_admin_verified";
+    const ADMIN_AUTH_KEY = "ezo_stor_admin_verified";
+    const ADMIN_ROUTE = "#/ezo-vault-8842";
+    const SHOP_ROUTE = "#/shop-zone";
 
     let generatedOtp = null;
     let otpExpiresAt = 0;
@@ -326,11 +328,19 @@
       document.getElementById("view-admin-vault").classList.add("hidden");
     }
 
+    function isAdminUrl() {
+      const rawHash = decodeURIComponent(window.location.hash || "").trim().toLowerCase();
+      const rawHref = decodeURIComponent(window.location.href || "").trim().toLowerCase();
+      return rawHash === ADMIN_ROUTE || rawHref.includes("ezo-vault-8842");
+    }
+
     function renderRoute() {
-      const hash = window.location.hash || "#/shop-zone";
       hideAllViews();
 
-      if (hash === "#/ezo-vault-8842") {
+      if (isAdminUrl()) {
+        if (window.location.hash !== ADMIN_ROUTE) {
+          window.location.hash = ADMIN_ROUTE;
+        }
         const isAuthed = sessionStorage.getItem(ADMIN_AUTH_KEY) === "1";
         if (isAuthed) {
           document.getElementById("view-admin-vault").classList.remove("hidden");
@@ -342,9 +352,8 @@
           }, 50);
         }
       } else {
-        if (window.location.hash !== "#/shop-zone") {
-          window.location.hash = "#/shop-zone";
-          return;
+        if (window.location.hash !== SHOP_ROUTE) {
+          window.location.hash = SHOP_ROUTE;
         }
         document.getElementById("view-shop").classList.remove("hidden");
       }
@@ -355,4 +364,3 @@
   </script>
 </body>
 </html>
- 
