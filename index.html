@@ -5,40 +5,159 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EZO Story</title>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 24px;
-      background: #1a0712;
-      color: #fff5f9;
+      padding: 0;
       font-family: Tahoma, Arial, sans-serif;
     }
-    .box {
-      max-width: 480px;
-      margin: 30px auto;
+    body {
+      min-height: 100vh;
+      background: #1a0712;
+      color: #fff5f9;
+      padding: 16px;
+    }
+    .bar {
+      background: #b91c4e;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .card {
+      max-width: 440px;
+      margin: 0 auto;
       background: #280b1c;
       border: 1px solid #ff2e7e;
       border-radius: 14px;
       padding: 20px;
     }
-    button {
-      margin-top: 14px;
-      padding: 12px 18px;
-      background: #d81b56;
+    h1 {
+      color: #ff9ec4;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .sub {
+      color: #e3b2c6;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.88rem;
+      color: #e3b2c6;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 110, 168, 0.4);
+      background: #14040d;
       color: #fff;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px;
       border: none;
       border-radius: 10px;
       font-weight: bold;
       cursor: pointer;
-      width: 100%;
+      margin-top: 6px;
+    }
+    .btn-main {
+      background: #d81b56;
+      color: #fff;
+    }
+    .btn-go {
+      background: #10b981;
+      color: #042f2e;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #ff9ec4;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>اختبار EZO Story</h2>
-    <p id="msg">لو شايف الكلام ده، يبقى GitHub Pages شغال وبيعرض التعديلات الجديدة.</p>
-    <button onclick="document.getElementById('msg').textContent = 'الزر شغال تمام! المشكلة كانت في سكربت الصفحة الأصلية.'">جرّب اضغط هنا</button>
+  <div class="bar">متجر EZO Story — متصل بقاعدة البيانات</div>
+
+  <div class="card" id="loginBox">
+    <h1>EZO Story</h1>
+    <p class="sub">سجّل دخولك للوصول إلى المتجر</p>
+
+    <div class="field">
+      <label>البريد الإلكتروني أو اسم المستخدم</label>
+      <input type="text" id="userInp" placeholder="example@gmail.com" />
+    </div>
+
+    <div class="field">
+      <label>كلمة السر</label>
+      <input type="password" id="passInp" placeholder="أدخل كلمة السر" />
+    </div>
+
+    <button class="btn btn-go" onclick="enterStore()">دخول المتجر</button>
+    <button class="btn btn-main" onclick="fillDemo()">تعبئة تجريبية سريعة</button>
+    <div class="status" id="dbStatus">جاري فحص الاتصال بقاعدة البيانات...</div>
   </div>
+
+  <div class="card" id="storeBox" style="display:none;">
+    <h1>مرحباً بك في EZO Story</h1>
+    <p class="sub" id="welcomeUser"></p>
+    <p style="font-size:0.9rem; line-height:1.6;">
+      الواجهة الأساسية ظهرت بنجاح بدون شاشة فاضية. الخطوة الجاية نضيف الأقسام، السلة، إرسال الطلبات، ولوحة الإدارة.
+    </p>
+    <button class="btn btn-main" style="margin-top:14px;" onclick="logoutDemo()">خروج</button>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    const statusEl = document.getElementById("dbStatus");
+
+    try {
+      const firebaseConfig = {
+        apiKey: "AIzaSyCshFmh8qFPB3_FGvNdIlyLur7OCn2uEjw",
+        authDomain: "ezo-stor.firebaseapp.com",
+        projectId: "ezo-stor",
+        storageBucket: "ezo-stor.firebasestorage.app",
+        messagingSenderId: "620750797797",
+        appId: "1:620750797797:web:7054f7ad7f96d85849cd0c"
+      };
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      const db = firebase.firestore();
+      statusEl.textContent = "تم تهيئة قاعدة البيانات (ezo-stor) بنجاح.";
+    } catch (err) {
+      statusEl.textContent = "تنبيه: الواجهة شغالة، وفحص قاعدة البيانات أعطى: " + err.message;
+    }
+
+    function fillDemo() {
+      document.getElementById("userInp").value = "demo@gmail.com";
+      document.getElementById("passInp").value = "123456";
+    }
+
+    function enterStore() {
+      const u = document.getElementById("userInp").value.trim() || "زائر";
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("storeBox").style.display = "block";
+      document.getElementById("welcomeUser").textContent = "المستخدم: " + u;
+    }
+
+    function logoutDemo() {
+      document.getElementById("storeBox").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+    }
+  </script>
 </body>
 </html>
- 
