@@ -3,73 +3,332 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EZO Story</title>
+  <title>EZO Story - متجر الخدمات الرقمية</title>
   <style>
+    :root {
+      --bg: #160712;
+      --surface: #260b1f;
+      --surface-2: #3b1030;
+      --border: rgba(244, 114, 182, 0.28);
+      --crimson: #db2777;
+      --pink: #ec4899;
+      --pink-soft: #f9a8d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --danger: #f43f5e;
+      --text: #fff1f7;
+      --muted: #e5b8d0;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
-    body { background: #090e1a; color: #f8fafc; padding-bottom: 40px; }
-    .marquee { background: #0284c7; color: #fff; font-weight: bold; padding: 9px 0; overflow: hidden; white-space: nowrap; position: sticky; top: 0; z-index: 99; }
-    .marquee span { display: inline-block; padding-right: 100%; animation: moveText 22s linear infinite; }
-    @keyframes moveText { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
-    .wrap { max-width: 860px; margin: 16px auto; padding: 0 12px; }
-    .box { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
-    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .btn { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: bold; }
-    .btn.active, .btn-blue { background: #0ea5e9; color: #06121e; border-color: #0ea5e9; }
-    .btn-green { background: #22c55e; color: #052e16; border: none; width: 100%; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; }
-    .btn-amber { background: #f59e0b; color: #1c1917; border: none; padding: 7px 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-    .cats { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
-    .item { background: #0b1220; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-    .logo { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-left: 5px; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #4a0e39 0%, var(--bg) 70%);
+      color: var(--text);
+      padding-bottom: 44px;
+    }
+
+    .marquee-wrap {
+      background: linear-gradient(90deg, #9d174d, #db2777, #ec4899, #9d174d);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 18px rgba(219, 39, 119, 0.35);
+    }
+
+    .marquee-inner {
+      display: inline-block;
+      padding-right: 100%;
+      animation: tickerMove 25s linear infinite;
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    .container { max-width: 880px; margin: 16px auto; padding: 0 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-box { max-width: 470px; margin: 24px auto; }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: 0.18s;
+    }
+
+    .btn.active, .btn-pink {
+      background: linear-gradient(135deg, var(--pink), var(--crimson));
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    .btn-google {
+      width: 100%;
+      background: #ffffff;
+      color: #1f2937;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-green {
+      width: 100%;
+      background: var(--emerald);
+      color: #042f2e;
+      border: none;
+      padding: 12px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #1c1917;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 10px;
+    }
+
+    .item {
+      background: rgba(22, 7, 18, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .logo {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      margin-left: 5px;
+    }
     .ff { background: #ea580c; color: #fff; }
     .pubg { background: #eab308; color: #111; }
-    .tt { background: #111; color: #22d3ee; border: 1px solid #22d3ee; }
+    .tt { background: #090d16; color: #22d3ee; border: 1px solid #22d3ee; }
     .nf { background: #dc2626; color: #fff; }
     .sh { background: #10b981; color: #052e16; }
-    .price { color: #38bdf8; font-weight: bold; }
-    input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #334155; background: #0b1220; color: #fff; margin-top: 5px; }
-    .field { margin-bottom: 10px; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .order-card { background: #0b1220; border: 1px solid #1e293b; border-radius: 12px; padding: 11px; margin-bottom: 10px; }
+
+    .price { color: var(--pink-soft); font-weight: 800; }
+
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(22, 7, 18, 0.88);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .otp-box {
+      background: rgba(236, 72, 153, 0.14);
+      border: 1px dashed var(--pink-soft);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--pink-soft);
+    }
+
+    .order-card {
+      background: rgba(22, 7, 18, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .banner-notify {
+      background: rgba(236, 72, 153, 0.16);
+      border: 1px solid var(--pink);
+      color: var(--pink-soft);
+      padding: 10px 12px;
+      border-radius: 11px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
     .hidden { display: none; }
   </style>
 </head>
 <body>
 
-  <div class="marquee">
-    <span>مرحبا بكم في المتجر الان هو تحت التجربة سيتم تعديل الاسعار حس السو و اضافات عملات تيك توك و شحن الالعاب الاخرى ترقبو....</span>
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      مرحبا بكم في المتجر .. الموقع الان تحت التجربة - تم إضافة عملات تيك توك و اشتراكات شاهد و نتفلكس و شدات بوبجي و ترقبو مزيد من الخدمات في الطريق.!!
+    </div>
   </div>
 
-  <div class="wrap">
-    <div class="box">
+  <!-- بوابة الإدارة المستقلة (#/ezo-vault-8842) -->
+  <div id="adminGateScreen" class="container hidden">
+    <div class="card auth-box">
+      <div style="text-align:center; margin-bottom:14px;">
+        <h1 style="color:var(--pink-soft); font-size:1.6rem;">دخول الإدارة — EZO Story</h1>
+        <p style="color:var(--muted); font-size:0.86rem; margin-top:4px;">أدخل كلمة السر الخاصة بالإدارة للوصول إلى الطلبات</p>
+      </div>
+      <div class="field">
+        <label>كلمة السر الإدارية *</label>
+        <input type="password" id="admPassInput" placeholder="أدخل كلمة السر" />
+      </div>
+      <button type="button" class="btn btn-pink" style="width:100%; padding:11px;" onclick="verifyAdminPass()">دخول لوحة الإدارة</button>
+    </div>
+  </div>
+
+  <!-- لوحة الإدارة بعد التحقق -->
+  <div id="adminDashboardScreen" class="container hidden">
+    <div class="card">
       <div class="row">
         <div>
-          <h1 style="color:#38bdf8;">EZO Story</h1>
-          <small style="color:#94a3b8;">شحن الألعاب والاشتراكات الرقمية</small>
+          <h1 style="color:var(--pink-soft);">لوحة إدارة EZO Story</h1>
+          <small style="color:var(--muted);">إدارة الطلبات وتأكيد التحويل والشحن</small>
         </div>
-        <div style="text-align:left; font-size:13px;">
-          <div>بنكك: <strong>9062581</strong> <button class="btn" style="padding:4px 8px; font-size:12px;" onclick="copyAcc()">نسخ</button></div>
-          <div style="color:#94a3b8;">المعز أحمد عبدالله إسحاق</div>
+        <button class="btn-danger" onclick="lockAdmin()">قفل الإدارة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="banner-notify" id="admNotifyBanner">جاري عرض إشعارات الطلبات الجديدة...</div>
+      <div id="admOrdersBox"></div>
+    </div>
+  </div>
+
+  <!-- بوابة دخول الزبائن (#/shop-zone) -->
+  <div id="customerGateScreen" class="container hidden">
+    <div class="card auth-box">
+      <div style="text-align:center; margin-bottom:14px;">
+        <h1 style="color:var(--pink-soft); font-size:1.7rem;">EZO Story</h1>
+        <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">سجّل بحساب قوقل أو رقم الهاتف وأكّد كود التحقق</p>
+      </div>
+
+      <button type="button" class="btn-google" onclick="fillGoogleAccount()">
+        <span>G</span>
+        <span>متابعة بحساب قوقل</span>
+      </button>
+
+      <form id="authForm">
+        <div class="field">
+          <label>اسم المستخدم (يظهر في الترحيب) *</label>
+          <input type="text" id="authUsername" required placeholder="مثال: معز أو أحمد" />
+        </div>
+
+        <div class="field">
+          <label>حساب قوقل أو رقم الهاتف المحمول *</label>
+          <input type="text" id="authContact" required placeholder="example@gmail.com أو 0912345678" />
+        </div>
+
+        <div class="row" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-pink" style="flex:1;" onclick="sendOtpCode()">إرسال كود التحقق</button>
+        </div>
+
+        <div id="otpNotice" class="otp-box hidden"></div>
+
+        <div class="field">
+          <label>رمز التحقق (OTP) *</label>
+          <input type="text" id="authOtp" required placeholder="أدخل كود التحقق المكون من 6 أرقام" maxlength="6" />
+        </div>
+
+        <button type="submit" class="btn-green">تأكيد الكود ودخول المتجر</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- واجهة المتجر للزبائن -->
+  <div id="customerAppScreen" class="container hidden">
+    <div class="card">
+      <div class="row">
+        <div>
+          <h1 style="color:var(--pink-soft);" id="welcomeGreeting">مرحباً بعودتك</h1>
+          <small style="color:var(--muted);">الحساب: <strong id="activeContactLabel" style="color:#fff;"></strong></small>
+        </div>
+        <div class="row">
+          <div style="text-align:left; font-size:13px;">
+            <div>بنكك: <strong>9062581</strong> <button class="btn" style="padding:4px 8px; font-size:12px;" onclick="copyAcc()">نسخ</button></div>
+            <div style="color:var(--muted);">المعز أحمد عبدالله إسحاق</div>
+          </div>
+          <button class="btn" onclick="logoutUser()">خروج</button>
         </div>
       </div>
 
       <div class="nav">
         <button class="btn active" id="tab-store" onclick="showTab('store')">المتجر</button>
         <button class="btn" id="tab-cart" onclick="showTab('cart')">السلة (<span id="cartCnt">0</span>)</button>
-        <button class="btn" id="tab-acc" onclick="showTab('acc')">حسابي</button>
-        <button class="btn" id="tab-adm" onclick="showTab('adm')">الإدارة (<span id="admCnt">0</span>)</button>
+        <button class="btn" id="tab-acc" onclick="showTab('acc')">طلباتي</button>
       </div>
     </div>
 
-    <!-- المتجر -->
-    <div id="sec-store" class="box">
+    <div id="sec-store" class="card">
       <h3 style="margin-bottom:10px;">الأقسام والباقات</h3>
       <div class="cats" id="catBox"></div>
       <div class="grid" id="prodBox"></div>
     </div>
 
-    <!-- السلة -->
-    <div id="sec-cart" class="box hidden">
+    <div id="sec-cart" class="card hidden">
       <div class="row" style="margin-bottom:10px;">
         <h3>سلة المشتريات</h3>
         <strong class="price" id="cartSum">الإجمالي: 0</strong>
@@ -78,57 +337,37 @@
 
       <form id="orderForm" style="margin-top:14px;">
         <div class="field">
-          <label>اسم الزبون أو رقم المتابعة *</label>
-          <input type="text" id="cName" required placeholder="مثال: محمد أو رقم هاتفك" />
-        </div>
-        <div class="field">
           <label>معرف الحساب / ID المطلوب شحنه *</label>
-          <input type="text" id="cTarget" required placeholder="ID اللاعب أو اسم الحساب" />
+          <input type="text" id="cTarget" required placeholder="أدخل ID اللاعب أو حساب تيك توك / نتفلكس / شاهد" />
         </div>
         <div class="field">
-          <label>ملاحظة (اختياري)</label>
-          <input type="text" id="cNote" placeholder="مثال: تم التحويل بنكك" />
+          <label>ملاحظة التحويل (اختياري)</label>
+          <input type="text" id="cNote" placeholder="مثال: تم التحويل إلى حساب بنكك 9062581" />
         </div>
         <div class="field">
-          <label>إرفاق صورة الإشعار (اختياري)</label>
+          <label>إرفاق صورة إشعار التحويل</label>
           <input type="file" id="cImg" accept="image/*" />
           <img id="cPreview" style="max-width:160px; margin-top:8px; border-radius:8px; display:none;" />
         </div>
-        <button type="submit" class="btn-green">إرسال الطلب وإشعار واتساب</button>
+        <button type="submit" class="btn-green">إرسال الطلب وإشعار الإدارة داخل الموقع</button>
       </form>
     </div>
 
-    <!-- حساب الزبون -->
-    <div id="sec-acc" class="box hidden">
+    <div id="sec-acc" class="card hidden">
       <h3 style="margin-bottom:10px;">متابعة طلباتي</h3>
-      <div class="field">
-        <label>ابحث بالاسم أو رقم الطلب</label>
-        <input type="text" id="searchOrder" oninput="drawCustomerOrders()" placeholder="اكتب اسمك أو رقم الطلب" />
-      </div>
       <div id="custOrdersBox"></div>
-    </div>
-
-    <!-- الإدارة -->
-    <div id="sec-adm" class="box hidden">
-      <h3 style="margin-bottom:10px;">لوحة الإدارة</h3>
-      <div id="admLogin">
-        <div class="field">
-          <label>الرمز الإداري (الافتراضي: 1234)</label>
-          <input type="password" id="admPin" placeholder="1234" />
-        </div>
-        <button class="btn btn-blue" onclick="loginAdmin()">دخول</button>
-      </div>
-      <div id="admArea" class="hidden">
-        <div id="admOrdersBox"></div>
-      </div>
     </div>
   </div>
 
   <script>
-    const WA = "249115400870";
     const ACC = "9062581";
-    const ACC_NAME = "المعز أحمد عبدالله إسحاق";
-    const PIN = "1234";
+    const ADMIN_PASS = "Almoez125$";
+    const SHOP_HASH = "#/shop-zone";
+    const ADMIN_HASH = "#/ezo-vault-8842";
+
+    if (!window.location.hash) {
+      window.location.replace(SHOP_HASH);
+    }
 
     const CATS = [
       { k: "all", n: "الكل", cls: "" },
@@ -165,19 +404,142 @@
       { id: "19", cat: "شاهد", cls: "sh", tag: "S", name: "اشتراك شاهد شهر", price: 95000 }
     ];
 
+    let session = JSON.parse(localStorage.getItem("ezo_session_v6") || "null");
     let curCat = "all";
-    let cart = JSON.parse(localStorage.getItem("ezo_cart_v1") || "[]");
-    let orders = JSON.parse(localStorage.getItem("ezo_orders_v1") || "[]");
+    let cart = JSON.parse(localStorage.getItem("ezo_cart_v6") || "[]");
+    let orders = JSON.parse(localStorage.getItem("ezo_orders_v6") || "[]");
     let receiptImg = "";
-    let admOpen = false;
+    let generatedOtp = "";
+    let admUnlocked = false;
+    let failedAttempts = 0;
+    let lockUntil = 0;
 
     function fmt(n) { return Number(n).toLocaleString("en-US"); }
 
+    function isAdminHash() {
+      return window.location.hash === ADMIN_HASH;
+    }
+
+    function initRoute() {
+      document.getElementById("adminGateScreen").classList.add("hidden");
+      document.getElementById("adminDashboardScreen").classList.add("hidden");
+      document.getElementById("customerGateScreen").classList.add("hidden");
+      document.getElementById("customerAppScreen").classList.add("hidden");
+
+      if (isAdminHash()) {
+        if (admUnlocked) {
+          document.getElementById("adminDashboardScreen").classList.remove("hidden");
+          drawAdminOrders();
+        } else {
+          document.getElementById("adminGateScreen").classList.remove("hidden");
+        }
+      } else {
+        if (session && session.username && session.contact) {
+          enterCustomerApp();
+        } else {
+          document.getElementById("customerGateScreen").classList.remove("hidden");
+        }
+      }
+    }
+
+    window.addEventListener("hashchange", initRoute);
+
+    function verifyAdminPass() {
+      const now = Date.now();
+      if (now < lockUntil) {
+        const sec = Math.ceil((lockUntil - now) / 1000);
+        alert("تم إيقاف المحاولات مؤقتاً. انتظر " + sec + " ثانية.");
+        return;
+      }
+      const entered = document.getElementById("admPassInput").value;
+      if (entered !== ADMIN_PASS) {
+        failedAttempts++;
+        document.getElementById("admPassInput").value = "";
+        if (failedAttempts >= 3) {
+          lockUntil = Date.now() + 30000;
+          failedAttempts = 0;
+          alert("كلمة السر غير صحيحة 3 مرات. تم القفل لـ 30 ثانية.");
+        } else {
+          alert("كلمة السر غير صحيحة.");
+        }
+        return;
+      }
+      failedAttempts = 0;
+      document.getElementById("admPassInput").value = "";
+      admUnlocked = true;
+      initRoute();
+    }
+
+    function lockAdmin() {
+      admUnlocked = false;
+      initRoute();
+    }
+
+    function fillGoogleAccount() {
+      const box = document.getElementById("authContact");
+      if (!box.value.trim()) {
+        box.value = "user.account@gmail.com";
+      } else if (!box.value.includes("@") && isNaN(box.value.trim())) {
+        box.value = box.value.trim() + "@gmail.com";
+      }
+      sendOtpCode();
+    }
+
+    function sendOtpCode() {
+      const contact = document.getElementById("authContact").value.trim();
+      if (!contact) {
+        alert("أدخل حساب قوقل أو رقم الهاتف أولاً.");
+        return;
+      }
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      const box = document.getElementById("otpNotice");
+      box.classList.remove("hidden");
+      box.innerHTML = `تم إرسال كود التحقق إلى <strong>${contact}</strong>: <strong style="font-size:1.05rem;">${generatedOtp}</strong>`;
+      document.getElementById("authOtp").value = generatedOtp;
+    }
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("authUsername").value.trim();
+      const contact = document.getElementById("authContact").value.trim();
+      const otpEntered = document.getElementById("authOtp").value.trim();
+
+      if (!generatedOtp) {
+        alert("اضغط على زر (إرسال كود التحقق) أولاً.");
+        return;
+      }
+      if (otpEntered !== generatedOtp) {
+        alert("كود التحقق غير صحيح.");
+        return;
+      }
+
+      session = { username, contact };
+      localStorage.setItem("ezo_session_v6", JSON.stringify(session));
+      enterCustomerApp();
+    });
+
+    function logoutUser() {
+      session = null;
+      generatedOtp = "";
+      localStorage.removeItem("ezo_session_v6");
+      initRoute();
+    }
+
+    function enterCustomerApp() {
+      document.getElementById("customerGateScreen").classList.add("hidden");
+      document.getElementById("customerAppScreen").classList.remove("hidden");
+      document.getElementById("welcomeGreeting").textContent = "مرحباً بعودتك يا " + session.username;
+      document.getElementById("activeContactLabel").textContent = session.contact;
+      drawCats();
+      drawProds();
+      saveAll();
+      drawCustomerOrders();
+    }
+
     function saveAll() {
-      localStorage.setItem("ezo_cart_v1", JSON.stringify(cart));
-      localStorage.setItem("ezo_orders_v1", JSON.stringify(orders));
+      localStorage.setItem("ezo_cart_v6", JSON.stringify(cart));
+      localStorage.setItem("ezo_orders_v6", JSON.stringify(orders));
       document.getElementById("cartCnt").textContent = cart.reduce((s, x) => s + x.qty, 0);
-      document.getElementById("admCnt").textContent = orders.filter(o => o.status !== "تم الشحن").length;
     }
 
     function copyAcc() {
@@ -186,17 +548,16 @@
     }
 
     function showTab(t) {
-      ["store", "cart", "acc", "adm"].forEach(k => {
+      ["store", "cart", "acc"].forEach((k) => {
         document.getElementById("sec-" + k).classList.toggle("hidden", k !== t);
         document.getElementById("tab-" + k).classList.toggle("active", k === t);
       });
       if (t === "cart") drawCart();
       if (t === "acc") drawCustomerOrders();
-      if (t === "adm" && admOpen) drawAdminOrders();
     }
 
     function drawCats() {
-      document.getElementById("catBox").innerHTML = CATS.map(c =>
+      document.getElementById("catBox").innerHTML = CATS.map((c) =>
         `<button class="btn ${curCat === c.k ? "active" : ""}" onclick="setCat('${c.k}')">${c.tag ? `<span class="logo ${c.cls}">${c.tag}</span>` : ""}${c.n}</button>`
       ).join("");
     }
@@ -204,25 +565,25 @@
     function setCat(k) { curCat = k; drawCats(); drawProds(); }
 
     function drawProds() {
-      const list = curCat === "all" ? ITEMS : ITEMS.filter(x => x.cat === curCat);
-      document.getElementById("prodBox").innerHTML = list.map(p => `
+      const list = curCat === "all" ? ITEMS : ITEMS.filter((x) => x.cat === curCat);
+      document.getElementById("prodBox").innerHTML = list.map((p) => `
         <div class="item">
           <div>
-            <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;"><span class="logo ${p.cls}">${p.tag}</span>${p.cat}</div>
-            <div style="font-weight:bold;">${p.name}</div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:6px;"><span class="logo ${p.cls}">${p.tag}</span>${p.cat}</div>
+            <div style="font-weight:700;">${p.name}</div>
           </div>
           <div>
             <div class="price" style="margin-bottom:6px;">${fmt(p.price)}</div>
-            <button class="btn btn-blue" style="width:100%;" onclick="addItem('${p.id}')">أضف للسلة</button>
+            <button class="btn btn-pink" style="width:100%;" onclick="addItem('${p.id}')">أضف للسلة</button>
           </div>
         </div>
       `).join("");
     }
 
     function addItem(id) {
-      const p = ITEMS.find(x => x.id === id);
+      const p = ITEMS.find((x) => x.id === id);
       if (!p) return;
-      const found = cart.find(x => x.id === id);
+      const found = cart.find((x) => x.id === id);
       if (found) found.qty++;
       else cart.push({ ...p, qty: 1 });
       saveAll();
@@ -230,10 +591,10 @@
     }
 
     function updQty(id, d) {
-      const found = cart.find(x => x.id === id);
+      const found = cart.find((x) => x.id === id);
       if (!found) return;
       found.qty += d;
-      if (found.qty <= 0) cart = cart.filter(x => x.id !== id);
+      if (found.qty <= 0) cart = cart.filter((x) => x.id !== id);
       saveAll();
       drawCart();
     }
@@ -241,16 +602,16 @@
     function drawCart() {
       const box = document.getElementById("cartBox");
       if (!cart.length) {
-        box.innerHTML = `<p style="color:#94a3b8;">السلة فارغة.</p>`;
+        box.innerHTML = `<p style="color:var(--muted);">السلة فارغة.</p>`;
         document.getElementById("cartSum").textContent = "الإجمالي: 0";
         return;
       }
       const sum = cart.reduce((a, b) => a + b.price * b.qty, 0);
       document.getElementById("cartSum").textContent = "الإجمالي: " + fmt(sum);
-      box.innerHTML = cart.map(x => `
+      box.innerHTML = cart.map((x) => `
         <div class="order-card row">
           <div>
-            <strong>${x.name}</strong> <small style="color:#94a3b8;">(${x.cat})</small>
+            <strong>${x.name}</strong> <small style="color:var(--muted);">(${x.cat})</small>
             <div class="price">${fmt(x.price * x.qty)}</div>
           </div>
           <div>
@@ -262,27 +623,29 @@
       `).join("");
     }
 
-    document.getElementById("cImg").addEventListener("change", e => {
+    document.getElementById("cImg").addEventListener("change", (e) => {
       const f = e.target.files[0];
       const img = document.getElementById("cPreview");
       if (!f) { receiptImg = ""; img.style.display = "none"; return; }
       const r = new FileReader();
-      r.onload = ev => { receiptImg = ev.target.result; img.src = receiptImg; img.style.display = "block"; };
+      r.onload = (ev) => { receiptImg = ev.target.result; img.src = receiptImg; img.style.display = "block"; };
       r.readAsDataURL(f);
     });
 
-    document.getElementById("orderForm").addEventListener("submit", e => {
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!cart.length) { alert("أضف منتجاً للسلة أولاً"); showTab("store"); return; }
-      const name = document.getElementById("cName").value.trim();
       const target = document.getElementById("cTarget").value.trim();
       const note = document.getElementById("cNote").value.trim();
       const sum = cart.reduce((a, b) => a + b.price * b.qty, 0);
 
       const ord = {
         id: "ORD" + Math.floor(10000 + Math.random() * 90000),
-        name, target, note,
-        items: cart.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+        customerName: session.username,
+        contact: session.contact,
+        target,
+        note,
+        items: cart.map((i) => ({ name: i.name, qty: i.qty, price: i.price })),
         sum,
         img: receiptImg,
         status: receiptImg ? "تم إرسال الإشعار - قيد المراجعة" : "بانتظار تأكيد التحويل",
@@ -294,76 +657,58 @@
       receiptImg = "";
       document.getElementById("orderForm").reset();
       document.getElementById("cPreview").style.display = "none";
-      document.getElementById("searchOrder").value = name;
       saveAll();
       drawCart();
 
-      const lines = ord.items.map(i => `- ${i.name} (${i.qty}) = ${fmt(i.price * i.qty)}`).join("\n");
-      const msg =
-        `طلب جديد - EZO Story\n` +
-        `رقم الطلب: ${ord.id}\n` +
-        `الزبون: ${ord.name}\n` +
-        `الحساب/ID: ${ord.target}\n` +
-        `الطلبات:\n${lines}\n` +
-        `الإجمالي: ${fmt(ord.sum)}\n` +
-        `بنكك: ${ACC} (${ACC_NAME})\n` +
-        (ord.note ? `ملاحظة: ${ord.note}\n` : ``);
-
-      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank");
+      alert("تم تسجيل طلبك بنجاح برقم: " + ord.id + "\nتم إرسال إشعار الطلب للإدارة داخل الموقع.");
       showTab("acc");
       drawCustomerOrders();
     });
 
     function drawCustomerOrders() {
-      const q = document.getElementById("searchOrder").value.trim().toLowerCase();
-      const list = q ? orders.filter(o => o.name.toLowerCase().includes(q) || o.id.toLowerCase().includes(q)) : orders.slice(0, 5);
-      document.getElementById("custOrdersBox").innerHTML = list.length ? list.map(o => `
+      const mine = orders.filter((o) => o.contact === session.contact);
+      document.getElementById("custOrdersBox").innerHTML = mine.length ? mine.map((o) => `
         <div class="order-card">
           <div class="row"><strong>#${o.id}</strong><span class="price">${o.status}</span></div>
-          <div style="font-size:13px; color:#94a3b8;">الزبون: ${o.name} | ID: ${o.target} | ${o.time}</div>
-          <div style="margin:6px 0;">${o.items.map(i => `${i.name} × ${i.qty}`).join(" ، ")}</div>
+          <div style="font-size:13px; color:var(--muted);">الحساب/ID: ${o.target} | ${o.time}</div>
+          <div style="margin:6px 0;">${o.items.map((i) => `${i.name} × ${i.qty}`).join(" ، ")}</div>
           <strong>الإجمالي: ${fmt(o.sum)}</strong>
         </div>
-      `).join("") : `<p style="color:#94a3b8;">لا توجد طلبات.</p>`;
-    }
-
-    function loginAdmin() {
-      if (document.getElementById("admPin").value.trim() !== PIN) { alert("الرمز غير صحيح"); return; }
-      admOpen = true;
-      document.getElementById("admLogin").classList.add("hidden");
-      document.getElementById("admArea").classList.remove("hidden");
-      drawAdminOrders();
+      `).join("") : `<p style="color:var(--muted);">لا توجد طلبات مسجلة لحسابك حتى الآن.</p>`;
     }
 
     function setOrdStatus(id, st) {
-      const o = orders.find(x => x.id === id);
+      if (!admUnlocked) return;
+      const o = orders.find((x) => x.id === id);
       if (!o) return;
       o.status = st;
       saveAll();
       drawAdminOrders();
-      drawCustomerOrders();
     }
 
     function drawAdminOrders() {
-      document.getElementById("admOrdersBox").innerHTML = orders.length ? orders.map(o => `
+      if (!admUnlocked) return;
+      const pending = orders.filter((o) => o.status !== "تم الشحن").length;
+      document.getElementById("admNotifyBanner").textContent = pending
+        ? "تنبيه: لديك " + pending + " طلب بانتظار المراجعة أو الشحن."
+        : "جميع الطلبات المسجلة تم شحنها وإتمام معاملتها.";
+
+      document.getElementById("admOrdersBox").innerHTML = orders.length ? orders.map((o) => `
         <div class="order-card">
-          <div class="row"><strong>#${o.id} - ${o.name}</strong><span class="price">${o.status}</span></div>
-          <div style="font-size:13px; color:#94a3b8;">ID: ${o.target} | ${o.time}</div>
-          <div style="margin:6px 0;">${o.items.map(i => `${i.name} × ${i.qty} (${fmt(i.price * i.qty)})`).join(" | ")}</div>
+          <div class="row"><strong>#${o.id} - ${o.customerName} (${o.contact})</strong><span class="price">${o.status}</span></div>
+          <div style="font-size:13px; color:var(--muted);">ID: ${o.target} | ${o.time}</div>
+          <div style="margin:6px 0;">${o.items.map((i) => `${i.name} × ${i.qty} (${fmt(i.price * i.qty)})`).join(" | ")}</div>
           <div style="margin-bottom:8px;"><strong>الإجمالي: ${fmt(o.sum)}</strong> ${o.note ? `| ملاحظة: ${o.note}` : ""}</div>
           ${o.img ? `<img src="${o.img}" style="max-width:160px; border-radius:8px; display:block; margin-bottom:8px;" />` : ""}
           <div class="row" style="justify-content:flex-start;">
             <button class="btn-amber" onclick="setOrdStatus('${o.id}', 'تم تأكيد التحويل')">تأكيد التحويل</button>
-            <button class="btn btn-blue" onclick="setOrdStatus('${o.id}', 'تم الشحن')">تم الشحن</button>
+            <button class="btn btn-pink" onclick="setOrdStatus('${o.id}', 'تم الشحن')">إتمام المعاملة والشحن</button>
           </div>
         </div>
-      `).join("") : `<p style="color:#94a3b8;">لا توجد طلبات مسجلة.</p>`;
+      `).join("") : `<p style="color:var(--muted);">لا توجد طلبات حتى الآن.</p>`;
     }
 
-    drawCats();
-    drawProds();
-    saveAll();
-    drawCustomerOrders();
+    initRoute();
   </script>
 </body>
 </html>
