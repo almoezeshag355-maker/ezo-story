@@ -3,94 +3,632 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EZO STOR</title>
+  <title>EZO Story - متجر الخدمات الرقمية</title>
   <style>
     :root {
       --rose-bright: #ff2e7e;
       --crimson: #d81b56;
       --crimson-dark: #8e0d38;
       --crimson-deep: #630624;
-      --rose-soft: #fff0f6;
-      --rose-tint: #ffe3ee;
-      --border: #f5b8d0;
-      --text: #241118;
+      --rose-soft: #1a0712;
+      --surface: #280b1c;
+      --surface-2: #3b1029;
+      --border: rgba(255, 110, 168, 0.32);
+      --accent-soft: #ff9ec4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --text: #fff5f9;
+      --muted: #e3b2c6;
     }
 
     * {
       box-sizing: border-box;
-      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, Arial, sans-serif;
     }
 
     body {
-      margin: 0;
+      min-height: 100vh;
       background:
-        radial-gradient(circle at top right, rgba(255, 46, 126, 0.16), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(216, 27, 86, 0.14), transparent 50%),
+        radial-gradient(circle at top right, rgba(255, 46, 126, 0.25), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(216, 27, 86, 0.2), transparent 50%),
         var(--rose-soft);
       color: var(--text);
-      min-height: 100vh;
+      padding-bottom: 44px;
     }
 
-    header {
-      background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 52%, var(--rose-bright) 100%);
+    .marquee-wrap {
+      background: linear-gradient(90deg, var(--crimson-dark), var(--crimson), var(--rose-bright), var(--crimson));
       color: #fff;
-      padding: 15px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: 0 6px 20px rgba(142, 13, 56, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      border-bottom: 2px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.6px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-    }
-
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.92rem;
       font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12));
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      box-shadow: 0 3px 0 rgba(99, 6, 36, 0.55), 0 4px 10px rgba(0, 0, 0, 0.15);
+      font-size: 0.9rem;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      box-shadow: 0 4px 16px rgba(216, 27, 86, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .marquee-inner {
       display: inline-block;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      padding-right: 100%;
+      animation: tickerMove 25s linear infinite;
     }
 
-    nav a:hover {
-      filter: brightness(1.07);
-    }
-
-    nav a:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 rgba(99, 6, 36, 0.55), 0 2px 5px rgba(0, 0, 0, 0.15);
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
     }
 
     .container {
-      max-width: 640px;
-      margin: 28px auto;
-      padding: 0 14px;
+      max-width: 880px;
+      margin: 16px auto;
+      padding: 0 12px;
     }
 
     .card {
-      background: linear-gradient(180deg, #ffffff 0%, #fff9fc 100%);
+      background: linear-gradient(180deg, var(--surface) 0%, #1d0714 100%);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow:
-        0 14px 32px rgba(142, 13, 56, 0.11),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    h2 {
-      margin: 0 0 8px
- 
+    .auth-box {
+      max-width: 460px;
+      margin: 26px auto;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      background: linear-gradient(180deg, #4d1536 0%, var(--surface-2) 100%);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 rgba(35, 5, 20, 0.9);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(35, 5, 20, 0.9);
+    }
+
+    .btn.active,
+    .btn-crimson {
+      background: linear-gradient(180deg, var(--rose-bright) 0%, var(--crimson) 55%, var(--crimson-dark) 100%);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 0 var(--crimson-deep), 0 7px 14px rgba(216, 27, 86, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .btn.active:active,
+    .btn-crimson:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--crimson-deep);
+    }
+
+    .btn-google {
+      width: 100%;
+      background: #ffffff;
+      color: #1f2937;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 0 #cbd5e1, 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-google:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .btn-green {
+      width: 100%;
+      background: linear-gradient(180deg, #34d399 0%, var(--emerald) 60%, #059669 100%);
+      color: #042f2e;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 12px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #065f46, 0 7px 16px rgba(16, 185, 129, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-green:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #065f46;
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #fbbf24 0%, var(--amber) 60%, #d97706 100%);
+      color: #1c1917;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #92400e;
+    }
+
+    .btn-amber:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #92400e;
+    }
+
+    .btn-danger {
+      background: linear-gradient(180deg, #f87171 0%, var(--danger) 60%, #b91c1c 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #7f1d1d;
+    }
+
+    .btn-danger:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #7f1d1d;
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 10px;
+    }
+
+    .item {
+      background: rgba(18, 5, 13, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .logo {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      margin-left: 5px;
+    }
+
+    .ff { background: #ea580c; color: #fff; }
+    .pubg { background: #eab308; color: #111; }
+    .tt { background: #090d16; color: #22d3ee; border: 1px solid #22d3ee; }
+    .nf { background: #dc2626; color: #fff; }
+    .sh { background: #10b981; color: #052e16; }
+    .db { background: var(--rose-bright); color: #fff; }
+
+    .price {
+      color: var(--accent-soft);
+      font-weight: 800;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(14, 4, 10, 0.9);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--rose-bright);
+      box-shadow: 0 0 0 3px rgba(255, 46, 126, 0.2);
+    }
+
+    .order-card {
+      background: rgba(18, 5, 13, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .banner-notify {
+      background: rgba(255, 46, 126, 0.16);
+      border: 1px solid var(--rose-bright);
+      color: var(--accent-soft);
+      padding: 10px 12px;
+      border-radius: 11px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-soft);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+
+  <!-- Firebase Firestore (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    let db = null;
+    try {
+      const firebaseConfig = {
+        apiKey: "AIzaSyCshFmh8qFPB3_FGvNdIlyLur7OCn2uEjw",
+        authDomain: "ezo-stor.firebaseapp.com",
+        projectId: "ezo-stor",
+        storageBucket: "ezo-stor.firebasestorage.app",
+        messagingSenderId: "620750797797",
+        appId: "1:620750797797:web:7054f7ad7f96d85849cd0c"
+      };
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    } catch (e) {
+      console.error("Firebase init error:", e);
+    }
+  </script>
+</head>
+<body>
+
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      مرحبا بكم في متجر EZO Story .. تم إضافة عملات تيك توك و اشتراكات شاهد و نتفلكس و شدات بوبجي وجواهر فري فاير - الطلبات متصلة بقاعدة البيانات مباشرة!
+    </div>
+  </div>
+
+  <!-- 1) بوابة الإدارة المستقلة (?panel=ezo_secure_9062581 أو #/ezo-vault-8842) -->
+  <div id="adminGateScreen" class="container hidden">
+    <div class="card auth-box">
+      <div style="text-align:center; margin-bottom:14px;">
+        <h1 style="color:var(--accent-soft); font-size:1.6rem;">دخول الإدارة — EZO Story</h1>
+        <p style="color:var(--muted); font-size:0.86rem; margin-top:4px;">أدخل كلمة السر الخاصة بالإدارة للوصول إلى الطلبات والمنتجات</p>
+      </div>
+      <div class="field">
+        <label>كلمة السر الإدارية *</label>
+        <input type="password" id="admPassInput" placeholder="أدخل كلمة السر" onkeydown="if (event.key === 'Enter') verifyAdminPass();" />
+      </div>
+      <button type="button" class="btn btn-crimson" style="width:100%; padding:11px;" onclick="verifyAdminPass()">دخول لوحة الإدارة</button>
+    </div>
+  </div>
+
+  <!-- 2) لوحة الإدارة بعد التحقق -->
+  <div id="adminDashboardScreen" class="container hidden">
+    <div class="card">
+      <div class="row">
+        <div>
+          <h1 style="color:var(--accent-soft);">لوحة إدارة EZO Story</h1>
+          <small style="color:var(--muted);">إدارة الطلبات والمنتجات عبر قاعدة البيانات</small>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="refreshAdminData()">تحديث البيانات</button>
+          <button class="btn-danger" onclick="lockAdmin()">قفل الإدارة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px; color:var(--accent-soft);">إضافة باقة / منتج جديد (يُحفظ في قاعدة البيانات)</h3>
+      <div class="field">
+        <label>القسم (مثال: فري فاير، ببجي، تيك توك، نتفلكس، شاهد)</label>
+        <input type="text" id="newProdCat" placeholder="مثال: فري فاير" />
+      </div>
+      <div class="field">
+        <label>اسم الباقة / المنتج *</label>
+        <input type="text" id="newProdName" placeholder="مثال: باقة 520 جوهرة" />
+      </div>
+      <div class="field">
+        <label>السعر *</label>
+        <input type="number" id="newProdPrice" placeholder="مثال: 60000" />
+      </div>
+      <button type="button" class="btn btn-crimson" style="width:100%; padding:11px;" onclick="addCustomProduct()">حفظ المنتج في قاعدة البيانات</button>
+      <div id="adminProdMsg" class="status-msg"></div>
+    </div>
+
+    <div class="card">
+      <div class="banner-notify" id="admNotifyBanner">جاري تحميل الطلبات من قاعدة البيانات...</div>
+      <div id="admOrdersBox"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px; color:var(--accent-soft);">المنتجات المضافة في قاعدة البيانات</h3>
+      <div id="admCustomProdsBox"></div>
+    </div>
+  </div>
+
+  <!-- 3) بوابة دخول الزبائن -->
+  <div id="customerGateScreen" class="container hidden">
+    <div class="card auth-box">
+      <div style="text-align:center; margin-bottom:14px;">
+        <h1 style="color:var(--accent-soft); font-size:1.7rem;">EZO Story</h1>
+        <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">سجّل دخولك وأنشئ كلمة سر للوصول إلى المتجر</p>
+      </div>
+
+      <button type="button" class="btn-google" onclick="quickGoogleFill()">
+        <span>G</span>
+        <span>متابعة بحساب قوقل وتعبئة البريد تلقائياً</span>
+      </button>
+
+      <div class="auth-tabs">
+        <button type="button" class="btn active" id="modeSignup" onclick="setAuthMode('signup')">إنشاء حساب + كلمة سر</button>
+        <button type="button" class="btn" id="modeLogin" onclick="setAuthMode('login')">تسجيل دخول</button>
+      </div>
+
+      <form id="authForm">
+        <div class="field">
+          <label>حساب قوقل / البريد الإلكتروني أو اسم المستخدم *</label>
+          <input type="text" id="authEmail" required placeholder="example@gmail.com" />
+        </div>
+        <div class="field">
+          <label id="passLabel">إنشاء كلمة سر *</label>
+          <input type="password" id="authPass" required placeholder="أدخل كلمة سر قوية" minlength="4" />
+        </div>
+        <button type="submit" class="btn-green" id="authSubmitBtn">إنشاء كلمة السر ودخول المتجر</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4) واجهة المتجر للزبائن -->
+  <div id="customerAppScreen" class="container hidden">
+    <div class="card">
+      <div class="row">
+        <div>
+          <h1 style="color:var(--accent-soft);">EZO Story</h1>
+          <small style="color:var(--muted);">المستخدم: <strong id="activeUserLabel" style="color:#fff;"></strong></small>
+        </div>
+        <div class="row">
+          <div style="text-align:left; font-size:13px;">
+            <div>بنكك: <strong>9062581</strong> <button class="btn" style="padding:4px 8px; font-size:12px;" onclick="copyAcc()">نسخ</button></div>
+            <div style="color:var(--muted);">المعز أحمد عبدالله إسحاق</div>
+          </div>
+          <button class="btn" onclick="logoutUser()">خروج</button>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button class="btn active" id="tab-store" onclick="showTab('store')">المتجر</button>
+        <button class="btn" id="tab-cart" onclick="showTab('cart')">السلة (<span id="cartCnt">0</span>)</button>
+        <button class="btn" id="tab-acc" onclick="showTab('acc')">طلباتي</button>
+      </div>
+    </div>
+
+    <div id="sec-store" class="card">
+      <h3 style="margin-bottom:10px;">الأقسام والباقات</h3>
+      <div class="cats" id="catBox"></div>
+      <div class="grid" id="prodBox"></div>
+    </div>
+
+    <div id="sec-cart" class="card hidden">
+      <div class="row" style="margin-bottom:10px;">
+        <h3>سلة المشتريات</h3>
+        <strong class="price" id="cartSum">الإجمالي: 0</strong>
+      </div>
+      <div id="cartBox"></div>
+
+      <form id="orderForm" style="margin-top:14px;">
+        <div class="field">
+          <label>معرف الحساب / ID المطلوب شحنه *</label>
+          <input type="text" id="cTarget" required placeholder="أدخل ID اللاعب أو حساب تيك توك / نتفلكس / شاهد" />
+        </div>
+        <div class="field">
+          <label>ملاحظة التحويل (اختياري)</label>
+          <input type="text" id="cNote" placeholder="مثال: تم التحويل إلى حساب بنكك 9062581" />
+        </div>
+        <div class="field">
+          <label>إرفاق صورة إشعار التحويل</label>
+          <input type="file" id="cImg" accept="image/*" />
+          <img id="cPreview" style="max-width:160px; margin-top:8px; border-radius:8px; display:none;" />
+        </div>
+        <button type="submit" class="btn-green" id="btnSubmitOrder">إرسال الطلب إلى قاعدة البيانات</button>
+      </form>
+    </div>
+
+    <div id="sec-acc" class="card hidden">
+      <div class="row" style="margin-bottom:10px;">
+        <h3>متابعة طلباتي</h3>
+        <button class="btn" style="padding:5px 10px; font-size:0.8rem;" onclick="drawCustomerOrders()">تحديث الطلبات</button>
+      </div>
+      <div id="custOrdersBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const ACC = "9062581";
+    const ADMIN_PASS = "Almoez125$";
+    const SECRET_PANEL_KEY = "ezo_secure_9062581";
+
+    function checkAdminRoute() {
+      const hasQueryKey = new URLSearchParams(window.location.search).get("panel") === SECRET_PANEL_KEY;
+      const hasHashKey = (window.location.hash || "").includes("ezo-vault-8842");
+      return hasQueryKey || hasHashKey;
+    }
+
+    const CATS = [
+      { k: "all", n: "الكل", cls: "" },
+      { k: "فري فاير", n: "فري فاير", cls: "ff", tag: "FF" },
+      { k: "ببجي", n: "شدات ببجي", cls: "pubg", tag: "PUBG" },
+      { k: "تيك توك", n: "عملات تيك توك", cls: "tt", tag: "♪" },
+      { k: "نتفلكس", n: "نتفلكس", cls: "nf", tag: "N" },
+      { k: "شاهد", n: "شاهد", cls: "sh", tag: "S" }
+    ];
+
+    const BASE_ITEMS = [
+      { id: "1", cat: "فري فاير", cls: "ff", tag: "FF", name: "عضوية أسبوعية", price: 16000 },
+      { id: "2", cat: "فري فاير", cls: "ff", tag: "FF", name: "عضوية شهرية", price: 95000 },
+      { id: "3", cat: "فري فاير", cls: "ff", tag: "FF", name: "100 جوهرة", price: 11500 },
+      { id: "4", cat: "فري فاير", cls: "ff", tag: "FF", name: "200 جوهرة", price: 23000 },
+      { id: "5", cat: "فري فاير", cls: "ff", tag: "FF", name: "400 جوهرة", price: 46000 },
+      { id: "6", cat: "فري فاير", cls: "ff", tag: "FF", name: "1040 جوهرة", price: 119600 },
+      { id: "7", cat: "فري فاير", cls: "ff", tag: "FF", name: "2200 جوهرة", price: 253000 },
+
+      { id: "8", cat: "ببجي", cls: "pubg", tag: "PUBG", name: "60 شدة UC", price: 11500 },
+      { id: "9", cat: "ببجي", cls: "pubg", tag: "PUBG", name: "120 شدة UC", price: 23000 },
+      { id: "10", cat: "ببجي", cls: "pubg", tag: "PUBG", name: "325 شدة UC", price: 46000 },
+      { id: "11", cat: "ببجي", cls: "pubg", tag: "PUBG", name: "660 شدة UC", price: 95000 },
+
+      { id: "12", cat: "تيك توك", cls: "tt", tag: "♪", name: "100 عملة تيك توك", price: 11500 },
+      { id: "13", cat: "تيك توك", cls: "tt", tag: "♪", name: "200 عملة تيك توك", price: 23000 },
+      { id: "14", cat: "تيك توك", cls: "tt", tag: "♪", name: "400 عملة تيك توك", price: 46000 },
+      { id: "15", cat: "تيك توك", cls: "tt", tag: "♪", name: "1000 عملة تيك توك", price: 115000 },
+
+      { id: "16", cat: "نتفلكس", cls: "nf", tag: "N", name: "اشتراك نتفلكس أسبوع", price: 16000 },
+      { id: "17", cat: "نتفلكس", cls: "nf", tag: "N", name: "اشتراك نتفلكس شهر", price: 95000 },
+
+      { id: "18", cat: "شاهد", cls: "sh", tag: "S", name: "اشتراك شاهد أسبوع", price: 16000 },
+      { id: "19", cat: "شاهد", cls: "sh", tag: "S", name: "اشتراك شاهد شهر", price: 95000 }
+    ];
+
+    let authMode = "signup";
+    let users = JSON.parse(localStorage.getItem("ezo_users_v5") || "[]");
+    let currentUser = localStorage.getItem("ezo_active_user_v5") || "";
+    let curCat = "all";
+    let cart = JSON.parse(localStorage.getItem("ezo_cart_v5") || "[]");
+    let allItems = [...BASE_ITEMS];
+    let customDbProducts = [];
+    let orders = [];
+    let receiptImg = "";
+    let admUnlocked = false;
+    let failedAttempts = 0;
+    let lockUntil = 0;
+
+    function fmt(n) {
+      return Number(n).toLocaleString("en-US");
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function fetchOrdersFromFirestore() {
+      if (!db) throw new Error("Firestore غير مهيأ");
+      const snap = await db.collection("orders").orderBy("createdAt", "desc").get();
+      orders = snap.docs.map((doc) => ({ docId: doc.id, ...doc.data() }));
+      return orders;
+    }
+
+    async function fetchCustomProductsFromFirestore() {
+      if (!db) return [];
+      const snap = await db.collection("products").orderBy("createdAt", "desc").get();
+      customDbProducts = snap.docs.map((doc) => {
+        const d = doc.data();
+        return {
+          docId: doc.id,
+          id: "db_" + doc.id,
+          cat: d.cat || "خدمات",
+          cls: "db",
+          tag: "NEW",
+          name: d.name,
+          price: Number(d.price) || 0,
+          isCustom: true
+        };
+      });
+      allItems = [...customDbProducts, ...BASE_ITEMS];
+      return customDbProducts;
+    }
+
+    function initRoute() {
+      document.getElementById("adminGateScreen").classList.add("hidden");
+      document.getElementById("adminDashboardScreen").classList.add("hidden");
+      document.getElementById("customerGateScreen").classList.add("hidden");
+      document.getElementById("customerAppScreen").classList.add("hidden");
+
+      if (checkAdminRoute()) {
+        if (admUnlocked) {
+          document.getElementById("adminDashboardScreen").classList.remove("hidden");
+          refreshAdminData();
+        } else {
+          document.getElementById("adminGateScreen").classList.remove("hidden");
+        }
+      } else {
+        if (currentUser) {
+          enterCustomerApp();
+        } else {
+          document.getElementById("customerGateScreen").classList.remove("hidden");
+        }
+      }
+    }
+
+    function verifyAdminPass
