@@ -6,11 +6,14 @@
   <title>EZO STOR</title>
   <style>
     :root {
-      --crimson: #b91c3c;
-      --crimson-dark: #88132a;
-      --crimson-soft: #fff1f3;
-      --border: #f3c6d0;
-      --text: #1f1619;
+      --rose-bright: #ff2e7e;
+      --crimson: #d81b56;
+      --crimson-dark: #8e0d38;
+      --crimson-deep: #630624;
+      --rose-soft: #fff0f6;
+      --rose-tint: #ffe3ee;
+      --border: #f5b8d0;
+      --text: #241118;
     }
 
     * {
@@ -20,40 +23,55 @@
 
     body {
       margin: 0;
-      background: var(--crimson-soft);
+      background:
+        radial-gradient(circle at top right, rgba(255, 46, 126, 0.16), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(216, 27, 86, 0.14), transparent 50%),
+        var(--rose-soft);
       color: var(--text);
       min-height: 100vh;
     }
 
     header {
-      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+      background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 52%, var(--rose-bright) 100%);
       color: #fff;
-      padding: 14px 18px;
+      padding: 15px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+      box-shadow: 0 6px 20px rgba(142, 13, 56, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.18);
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: 0.4px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
     }
 
     nav a {
       color: #fff;
       text-decoration: none;
-      font-size: 0.9rem;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 3px 0 rgba(99, 6, 36, 0.55), 0 4px 10px rgba(0, 0, 0, 0.15);
       display: inline-block;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
     }
 
     nav a:hover {
-      background: rgba(255, 255, 255, 0.26);
+      filter: brightness(1.07);
+    }
+
+    nav a:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(99, 6, 36, 0.55), 0 2px 5px rgba(0, 0, 0, 0.15);
     }
 
     .container {
@@ -63,11 +81,13 @@
     }
 
     .card {
-      background: #fff;
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fc 100%);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 10px 28px rgba(136, 19, 42, 0.08);
+      box-shadow:
+        0 14px 32px rgba(142, 13, 56, 0.11),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
       margin-bottom: 18px;
     }
 
@@ -85,7 +105,7 @@
 
     p.hint {
       margin: 0 0 18px;
-      color: #5b464c;
+      color: #63434e;
       font-size: 0.92rem;
       line-height: 1.5;
     }
@@ -97,59 +117,132 @@
     label {
       display: block;
       margin-bottom: 6px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
+      color: #3a1724;
     }
 
     input, select {
       width: 100%;
       padding: 11px 14px;
-      border: 1px solid #d9aeb8;
-      border-radius: 10px;
+      border: 1.5px solid #e6a9c2;
+      border-radius: 12px;
       font-size: 1rem;
       outline: none;
       background: #fff;
+      box-shadow: inset 0 2px 4px rgba(142, 13, 56, 0.05);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus, select:focus {
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 3px rgba(185, 28, 60, 0.12);
+      border-color: var(--rose-bright);
+      box-shadow: 0 0 0 3px rgba(255, 46, 126, 0.18), inset 0 2px 4px rgba(142, 13, 56, 0.05);
     }
 
+    /* أزرار ثلاثية الأبعاد (3D) قرمزية/وردية لامعة */
     button {
       width: 100%;
       padding: 12px 16px;
-      border: none;
-      border-radius: 10px;
-      background: var(--crimson);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--rose-bright) 0%, var(--crimson) 55%, var(--crimson-dark) 100%);
       color: #fff;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      box-shadow:
+        0 5px 0 var(--crimson-deep),
+        0 9px 18px rgba(142, 13, 56, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
     }
 
     button:hover:not(:disabled) {
-      background: var(--crimson-dark);
+      filter: brightness(1.06);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow:
+        0 1px 0 var(--crimson-deep),
+        0 3px 8px rgba(142, 13, 56, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     button:disabled {
       opacity: 0.65;
       cursor: not-allowed;
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--crimson-deep);
     }
 
     .btn-secondary {
-      background: #6b4c53;
-      margin-top: 10px;
+      background: linear-gradient(180deg, #9c5a72 0%, #7a3e54 55%, #59283a 100%);
+      box-shadow:
+        0 5px 0 #3d1826,
+        0 8px 16px rgba(89, 40, 58, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      margin-top: 12px;
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      box-shadow:
+        0 1px 0 #3d1826,
+        0 3px 6px rgba(89, 40, 58, 0.2);
     }
 
     .btn-small {
       width: auto;
-      padding: 6px 12px;
+      padding: 7px 14px;
       font-size: 0.85rem;
+      border-radius: 10px;
+      box-shadow:
+        0 4px 0 var(--crimson-deep),
+        0 6px 12px rgba(142, 13, 56, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-small:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 var(--crimson-deep),
+        0 2px 5px rgba(142, 13, 56, 0.18);
+    }
+
+    .btn-accept {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 55%, #15803d 100%);
+      box-shadow:
+        0 4px 0 #0e5428,
+        0 6px 12px rgba(21, 128, 61, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-accept:active:not(:disabled) {
+      box-shadow:
+        0 1px 0 #0e5428,
+        0 2px 5px rgba(21, 128, 61, 0.2);
     }
 
     .btn-danger {
-      background: #b91c1c;
+      background: linear-gradient(180deg, #f43f5e 0%, #e11d48 55%, #be123c 100%);
+      box-shadow:
+        0 4px 0 #881337,
+        0 6px 12px rgba(190, 18, 60, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-danger:active:not(:disabled) {
+      box-shadow:
+        0 1px 0 #881337,
+        0 2px 5px rgba(190, 18, 60, 0.2);
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .stats {
@@ -160,36 +253,39 @@
     }
 
     .stat-box {
-      background: var(--crimson-soft);
+      background: linear-gradient(180deg, #fff7fb 0%, var(--rose-tint) 100%);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 14px 12px;
       text-align: center;
+      box-shadow: 0 4px 0 rgba(216, 27, 86, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .stat-num {
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-size: 1.4rem;
+      font-weight: 900;
       color: var(--crimson-dark);
     }
 
     .stat-label {
       font-size: 0.82rem;
-      color: #5b464c;
+      color: #63434e;
       margin-top: 4px;
+      font-weight: 600;
     }
 
     .list-item {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 12px 14px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      background: #fffafb;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7fb 100%);
+      box-shadow: 0 3px 0 rgba(216, 27, 86, 0.1), 0 6px 14px rgba(142, 13, 56, 0.05);
     }
 
     .item-title {
@@ -199,19 +295,19 @@
 
     .item-meta {
       font-size: 0.85rem;
-      color: #5b464c;
+      color: #63434e;
       margin-top: 3px;
     }
 
     .msg {
       margin-top: 12px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       word-break: break-word;
     }
 
     .msg.error {
-      color: #b91c1c;
+      color: #be123c;
     }
 
     .msg.ok {
@@ -232,6 +328,24 @@
       });
     }
   </script>
+
+  <!-- مكتبات Firebase (Compat) لسهولة الربط المباشر -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCshFmh8qFPB3_FGvNdIlyLur7OCn2uEjw",
+      authDomain: "ezo-stor.firebaseapp.com",
+      projectId: "ezo-stor",
+      storageBucket: "ezo-stor.firebasestorage.app",
+      messagingSenderId: "620750797797",
+      appId: "1:620750797797:web:7054f7ad7f96d85849cd0c",
+      measurementId: "G-ZS3R4G5946"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
 </head>
 <body>
   <header>
@@ -242,26 +356,48 @@
   </header>
 
   <main class="container">
-    <!-- قسم الزبائن (#/shop-zone): التحقق عبر OTP -->
+    <!-- قسم الزبائن (#/shop-zone): التحقق عبر OTP ثم عرض المنتجات والطلب -->
     <section id="view-shop" class="card hidden">
-      <h2>التحقق بالبريد الإلكتروني (OTP)</h2>
-      <p class="hint">أدخل بريدك الإلكتروني ليصلك رمز التحقق عبر خدمة البريد.</p>
+      <div id="shop-otp-step">
+        <h2>التحقق بالبريد الإلكتروني (OTP)</h2>
+        <p class="hint">أدخل بريدك الإلكتروني ليصلك رمز التحقق عبر خدمة البريد.</p>
 
-      <div class="field">
-        <label for="otp-email">البريد الإلكتروني</label>
-        <input type="email" id="otp-email" placeholder="example@gmail.com" />
-      </div>
-      <button id="btn-send-otp" onclick="handleSendOtp()">إرسال رمز التحقق</button>
-
-      <div id="otp-verify-box" class="hidden" style="margin-top: 18px;">
         <div class="field">
-          <label for="otp-code-input">أدخل رمز التحقق (6 أرقام)</label>
-          <input type="text" id="otp-code-input" maxlength="6" placeholder="123456" />
+          <label for="otp-email">البريد الإلكتروني</label>
+          <input type="email" id="otp-email" placeholder="example@gmail.com" />
         </div>
-        <button onclick="handleVerifyOtp()">تأكيد الرمز</button>
+        <button id="btn-send-otp" onclick="handleSendOtp()">إرسال رمز التحقق</button>
+
+        <div id="otp-verify-box" class="hidden" style="margin-top: 18px;">
+          <div class="field">
+            <label for="otp-code-input">أدخل رمز التحقق (6 أرقام)</label>
+            <input type="text" id="otp-code-input" maxlength="6" placeholder="123456" />
+          </div>
+          <button onclick="handleVerifyOtp()">تأكيد الرمز</button>
+        </div>
+
+        <div id="otp-status" class="msg"></div>
       </div>
 
-      <div id="otp-status" class="msg"></div>
+      <!-- واجهة الزبون بعد نجاح OTP -->
+      <div id="shop-order-step" class="hidden">
+        <h2>المنتجات والباقات المتاحة</h2>
+        <p class="hint">تم التحقق من بريدك بنجاح. اختر الباقة وأرسل طلبك.</p>
+
+        <div id="shop-products-list"></div>
+
+        <h3>إرسال طلب جديد</h3>
+        <div class="field">
+          <label for="order-customer">الاسم أو معرف الحساب (ID)</label>
+          <input type="text" id="order-customer" placeholder="مثال: أحمد أو ID: 51234567" />
+        </div>
+        <div class="field">
+          <label for="order-item">اختر المنتج / الباقة</label>
+          <select id="order-item"></select>
+        </div>
+        <button id="btn-submit-order" onclick="submitCustomerOrder()">إرسال الطلب</button>
+        <div id="order-submit-msg" class="msg"></div>
+      </div>
     </section>
 
     <!-- شاشة دخول الإدارة (#/ezo-vault-8842) -->
@@ -286,7 +422,7 @@
     <!-- لوحة الإدارة بعد التحقق من كلمة السر -->
     <section id="view-admin-vault" class="card hidden">
       <h2>لوحة إدارة EZO STOR</h2>
-      <p class="hint">تم التحقق بنجاح. يمكنك إضافة المنتجات وإدارة الطلبات.</p>
+      <p class="hint">تم التحقق بنجاح. يمكنك إضافة المنتجات وقبول أو رفض الطلبات.</p>
 
       <div class="stats">
         <div class="stat-box">
@@ -308,7 +444,7 @@
         <label for="prod-price">السعر</label>
         <input type="text" id="prod-price" placeholder="مثال: 15$" />
       </div>
-      <button onclick="addProduct()">إضافة المنتج</button>
+      <button id="btn-add-product" onclick="addProduct()">إضافة المنتج</button>
       <div id="admin-action-msg" class="msg"></div>
 
       <h3>قائمة المنتجات الحالية</h3>
@@ -326,13 +462,12 @@
     const EMAILJS_TEMPLATE_ID = "template_44zzryj";
     const ADMIN_SECRET = "Almoez125$";
     const ADMIN_AUTH_KEY = "ezo_stor_admin_verified";
-    const PRODUCTS_KEY = "ezo_stor_products";
-    const ORDERS_KEY = "ezo_stor_orders";
     const ADMIN_ROUTE = "#/ezo-vault-8842";
     const SHOP_ROUTE = "#/shop-zone";
 
     let generatedOtp = null;
     let otpExpiresAt = 0;
+    let verifiedCustomerEmail = "";
 
     function generateSixDigitOtp() {
       return String(Math.floor(100000 + Math.random() * 900000));
@@ -376,216 +511,4 @@
         statusEl.textContent = "تم إرسال رمز التحقق إلى بريدك الإلكتروني.";
       } catch (err) {
         const detail = err?.text || err?.message || "سبب غير معروف";
-        statusEl.classList.add("error");
-        statusEl.textContent = `تعذر إرسال الرمز (${detail}).`;
-      } finally {
-        sendBtn.disabled = false;
-        sendBtn.textContent = "إرسال رمز التحقق";
-      }
-    }
-
-    function handleVerifyOtp() {
-      const codeInput = document.getElementById("otp-code-input").value.trim();
-      const statusEl = document.getElementById("otp-status");
-
-      statusEl.className = "msg";
-      if (!generatedOtp || Date.now() > otpExpiresAt) {
-        statusEl.classList.add("error");
-        statusEl.textContent = "انتهت صلاحية الرمز، يرجى طلب رمز جديد.";
-        return;
-      }
-
-      if (codeInput === generatedOtp) {
-        statusEl.classList.add("ok");
-        statusEl.textContent = "تم التحقق من بريدك بنجاح!";
-      } else {
-        statusEl.classList.add("error");
-        statusEl.textContent = "رمز التحقق غير صحيح.";
-      }
-    }
-
-    function getProducts() {
-      try {
-        return JSON.parse(localStorage.getItem(PRODUCTS_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveProducts(items) {
-      localStorage.setItem(PRODUCTS_KEY, JSON.stringify(items));
-    }
-
-    function getOrders() {
-      try {
-        return JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveOrders(items) {
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(items));
-    }
-
-    function addProduct() {
-      const nameEl = document.getElementById("prod-name");
-      const priceEl = document.getElementById("prod-price");
-      const msgEl = document.getElementById("admin-action-msg");
-      const name = nameEl.value.trim();
-      const price = priceEl.value.trim();
-
-      msgEl.className = "msg";
-      if (!name || !price) {
-        msgEl.classList.add("error");
-        msgEl.textContent = "يرجى إدخال اسم المنتج والسعر.";
-        return;
-      }
-
-      const products = getProducts();
-      products.unshift({
-        id: Date.now(),
-        name,
-        price
-      });
-      saveProducts(products);
-
-      nameEl.value = "";
-      priceEl.value = "";
-      msgEl.classList.add("ok");
-      msgEl.textContent = "تمت إضافة المنتج بنجاح.";
-      renderAdminData();
-    }
-
-    function deleteProduct(id) {
-      const updated = getProducts().filter((p) => p.id !== id);
-      saveProducts(updated);
-      renderAdminData();
-    }
-
-    function updateOrderStatus(id, status) {
-      const updated = getOrders().map((o) => (o.id === id ? { ...o, status } : o));
-      saveOrders(updated);
-      renderAdminData();
-    }
-
-    function renderAdminData() {
-      const products = getProducts();
-      const orders = getOrders();
-
-      document.getElementById("stat-products").textContent = products.length;
-      document.getElementById("stat-orders").textContent = orders.length;
-
-      const prodListEl = document.getElementById("products-list");
-      if (products.length === 0) {
-        prodListEl.innerHTML = `<p class="hint">لا توجد منتجات مضافة حالياً.</p>`;
-      } else {
-        prodListEl.innerHTML = products
-          .map(
-            (p) => `
-          <div class="list-item">
-            <div>
-              <div class="item-title">${escapeHtml(p.name)}</div>
-              <div class="item-meta">السعر: ${escapeHtml(p.price)}</div>
-            </div>
-            <button class="btn-small btn-danger" onclick="deleteProduct(${p.id})">حذف</button>
-          </div>
-        `
-          )
-          .join("");
-      }
-
-      const ordersListEl = document.getElementById("orders-list");
-      if (orders.length === 0) {
-        ordersListEl.innerHTML = `<p class="hint">لا توجد طلبات مسجلة حالياً.</p>`;
-      } else {
-        ordersListEl.innerHTML = orders
-          .map(
-            (o) => `
-          <div class="list-item">
-            <div>
-              <div class="item-title">${escapeHtml(o.customer || "زبون")} — ${escapeHtml(o.item || "")}</div>
-              <div class="item-meta">الحالة الحالية: ${escapeHtml(o.status || "قيد الانتظار")}</div>
-            </div>
-            <select style="width:auto;" onchange="updateOrderStatus(${o.id}, this.value)">
-              <option value="قيد الانتظار" ${o.status === "قيد الانتظار" ? "selected" : ""}>قيد الانتظار</option>
-              <option value="مكتمل" ${o.status === "مكتمل" ? "selected" : ""}>مكتمل</option>
-              <option value="ملغي" ${o.status === "ملغي" ? "selected" : ""}>ملغي</option>
-            </select>
-          </div>
-        `
-          )
-          .join("");
-      }
-    }
-
-    function escapeHtml(text) {
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function handleAdminLogin() {
-      const passInput = document.getElementById("admin-password");
-      const msgEl = document.getElementById("admin-login-msg");
-
-      if (passInput.value === ADMIN_SECRET) {
-        sessionStorage.setItem(ADMIN_AUTH_KEY, "1");
-        passInput.value = "";
-        msgEl.textContent = "";
-        renderRoute();
-      } else {
-        msgEl.textContent = "كلمة السر غير صحيحة.";
-      }
-    }
-
-    function handleAdminLogout() {
-      sessionStorage.removeItem(ADMIN_AUTH_KEY);
-      renderRoute();
-    }
-
-    function hideAllViews() {
-      document.getElementById("view-shop").classList.add("hidden");
-      document.getElementById("view-admin-login").classList.add("hidden");
-      document.getElementById("view-admin-vault").classList.add("hidden");
-    }
-
-    function isAdminUrl() {
-      const rawHash = decodeURIComponent(window.location.hash || "").trim().toLowerCase();
-      const rawHref = decodeURIComponent(window.location.href || "").trim().toLowerCase();
-      return rawHash === ADMIN_ROUTE || rawHref.includes("ezo-vault-8842");
-    }
-
-    function renderRoute() {
-      hideAllViews();
-
-      if (isAdminUrl()) {
-        if (window.location.hash !== ADMIN_ROUTE) {
-          window.location.hash = ADMIN_ROUTE;
-        }
-        const isAuthed = sessionStorage.getItem(ADMIN_AUTH_KEY) === "1";
-        if (isAuthed) {
-          document.getElementById("view-admin-vault").classList.remove("hidden");
-          renderAdminData();
-        } else {
-          const loginView = document.getElementById("view-admin-login");
-          loginView.classList.remove("hidden");
-          setTimeout(() => {
-            document.getElementById("admin-password")?.focus();
-          }, 50);
-        }
-      } else {
-        if (window.location.hash !== SHOP_ROUTE) {
-          window.location.hash = SHOP_ROUTE;
-        }
-        document.getElementById("view-shop").classList.remove("hidden");
-      }
-    }
-
-    window.addEventListener("hashchange", renderRoute);
-    window.addEventListener("DOMContentLoaded", renderRoute);
-  </script>
-</body>
-</html>
+        
