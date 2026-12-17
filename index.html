@@ -17,7 +17,17 @@
     const EMAILJS_PUBLIC_KEY = "KF_Vi5Ah2FU3CYagn";
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
+    // يمكنك وضع رابط صورة لطفل بيد بلايستيشن هنا إذا أردت استبدال الرسم الافتراضي
     const WELCOME_KID_IMAGE_URL = "";
+
+    // يمكنك وضع روابط صور (PNG/JPG/SVG) مباشرة هنا لأي شعار من الأقسام
+    const BRAND_LOGOS = {
+      "Free Fire": "",
+      "PUBG": "",
+      "Netflix": "",
+      "Shahid": "",
+      "TikTok": ""
+    };
 
     const firebaseConfig = {
       apiKey: "REPLACE_WITH_YOUR_FIREBASE_API_KEY",
@@ -40,9 +50,9 @@
       { id: "ff-530", game: "Free Fire", title: "530 جوهرة", price: "16000 SDG" },
       { id: "pubg-60", game: "PUBG", title: "60 شدة UC", price: "3200 SDG" },
       { id: "pubg-325", game: "PUBG", title: "325 شدة UC", price: "15500 SDG" },
-      { id: "tt-100", game: "TikTok", title: "100 عملة", price: "4000 SDG" },
       { id: "nf-1m", game: "Netflix", title: "اشتراك شهر", price: "18000 SDG" },
-      { id: "sh-1m", game: "Shahid", title: "اشتراك شهر", price: "14000 SDG" }
+      { id: "sh-1m", game: "Shahid", title: "اشتراك شهر", price: "14000 SDG" },
+      { id: "tt-100", game: "TikTok", title: "100 عملة", price: "4000 SDG" }
     ];
 
     let pendingOtpCode = null;
@@ -50,6 +60,60 @@
     let currentUser = null;
     let isAdminUnlocked = false;
     let unsubscribeOrders = null;
+
+    function getBrandBadgeHtml(game) {
+      const customUrl = BRAND_LOGOS[game];
+      if (customUrl) {
+        return `<img src="${escapeAttr(customUrl)}" alt="${escapeAttr(game)}" class="brand-logo-img" />`;
+      }
+      if (game === "Free Fire") {
+        return `
+          <span class="brand-icon-box ff-badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="24" height="24">
+              <path d="M21 5 C24 12, 31 15, 31 23 C31 29, 26 35, 20 35 C14 35, 9 30, 9 23 C9 17, 13 13, 15 9 C16 13, 19 14, 21 5 Z" fill="#ff5a1f" />
+              <path d="M20 18 C22 21, 24 23, 24 26 C24 29, 22 31, 20 31 C18 31, 16 29, 16 26 C16 23, 18 21, 20 18 Z" fill="#ffd166" />
+            </svg>
+          </span>
+        `;
+      }
+      if (game === "PUBG") {
+        return `
+          <span class="brand-icon-box pubg-badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="24" height="24">
+              <rect x="6" y="6" width="28" height="28" rx="7" fill="none" stroke="#fbbf24" stroke-width="2.5" />
+              <path d="M12 13 H16 V27 H12 Z M19 13 H28 V17 H23 V19 H27 V22 H23 V27 H19 Z" fill="#fde68a" />
+            </svg>
+          </span>
+        `;
+      }
+      if (game === "Netflix") {
+        return `
+          <span class="brand-icon-box nf-badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="24" height="24">
+              <path d="M12 8 H16.5 L23.5 24.5 V8 H28 V32 H23.5 L16.5 15.5 V32 H12 Z" fill="#e50914" />
+            </svg>
+          </span>
+        `;
+      }
+      if (game === "Shahid") {
+        return `
+          <span class="brand-icon-box sh-badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="24" height="24">
+              <circle cx="20" cy="20" r="12" fill="none" stroke="#22c55e" stroke-width="3" />
+              <polygon points="17,14 27,20 17,26" fill="#4ade80" />
+            </svg>
+          </span>
+        `;
+      }
+      return `
+        <span class="brand-icon-box tt-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="24" height="24">
+            <path d="M23 9 V23.5 A4.5 4.5 0 1 1 18.5 19" fill="none" stroke="#ff7eb3" stroke-width="3" stroke-linecap="round" />
+            <path d="M23 9 C25 12, 28 13.5, 31 13.5" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </span>
+      `;
+    }
 
     function renderWelcomeVisual() {
       const holder = document.getElementById("welcome-visual-holder");
@@ -100,6 +164,25 @@
         box.classList.remove("shrink-away");
         overlay.classList.remove("fade-out");
       }, 2450);
+    }
+
+    function setAuthMode(mode) {
+      const loginBox = document.getElementById("login-mode-box");
+      const signupBox = document.getElementById("signup-mode-box");
+      const tabLogin = document.getElementById("tab-login-btn");
+      const tabSignup = document.getElementById("tab-signup-btn");
+
+      if (mode === "signup") {
+        loginBox.classList.add("hidden");
+        signupBox.classList.remove("hidden");
+        tabSignup.classList.add("active");
+        tabLogin.classList.remove("active");
+      } else {
+        signupBox.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+        tabLogin.classList.add("active");
+        tabSignup.classList.remove("active");
+      }
     }
 
     function getSavedUsers() {
@@ -162,12 +245,13 @@
       if (currentUser) {
         box.innerHTML = `
           <div class="session-pill">
-            <span>${escapeHtml(currentUser.username)}</span>
+            <span>${escapeHtml(currentUser.email)}</span>
             <button type="button" class="btn-secondary" id="logout-btn">تسجيل خروج</button>
           </div>
         `;
         document.getElementById("logout-btn").addEventListener("click", () => {
           setActiveSession(null, false);
+          setAuthMode("login");
         });
       } else {
         box.innerHTML = "";
@@ -182,7 +266,10 @@
 
       grid.innerHTML = filtered.map(item => `
         <div class="card-3d product-card">
-          <span class="tag">${escapeHtml(item.game)}</span>
+          <div class="product-head">
+            ${getBrandBadgeHtml(item.game)}
+            <span class="tag">${escapeHtml(item.game)}</span>
+          </div>
           <h3>${escapeHtml(item.title)}</h3>
           <p class="price">${escapeHtml(item.price)}</p>
           <button type="button" class="btn-primary select-product-btn" data-id="${item.id}">
@@ -201,8 +288,11 @@
       });
     }
 
+    document.getElementById("tab-login-btn").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("tab-signup-btn").addEventListener("click", () => setAuthMode("signup"));
+
     document.getElementById("send-otp-btn").addEventListener("click", async () => {
-      const email = document.getElementById("reg-email").value.trim();
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
       if (!email || !email.includes("@")) {
         showToast("أدخل البريد الإلكتروني");
         return;
@@ -235,45 +325,43 @@
     });
 
     document.getElementById("save-account-btn").addEventListener("click", () => {
-      const username = document.getElementById("reg-username").value.trim();
       const password = document.getElementById("reg-password").value;
-      if (!pendingOtpEmail || !username || password.length < 4) {
-        showToast("أكمل الحقول");
+      if (!pendingOtpEmail || password.length < 4) {
+        showToast("أكمل كلمة السر");
         return;
       }
 
       const users = getSavedUsers();
       const record = {
-        email: pendingOtpEmail.toLowerCase(),
-        username,
+        email: pendingOtpEmail,
         password
       };
       users[record.email] = record;
-      users[username.toLowerCase()] = record;
       saveUsersMap(users);
 
       pendingOtpCode = null;
       document.getElementById("reg-otp-input").value = "";
+      document.getElementById("reg-password").value = "";
       document.getElementById("otp-verify-step").classList.add("hidden");
       document.getElementById("create-password-step").classList.add("hidden");
 
-      setActiveSession({ email: record.email, username: record.username }, true);
+      setActiveSession({ email: record.email }, true);
     });
 
     document.getElementById("login-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const identifier = document.getElementById("login-identifier").value.trim().toLowerCase();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
       const password = document.getElementById("login-password").value;
 
       const users = getSavedUsers();
-      const found = users[identifier];
+      const found = users[email];
 
       if (!found || found.password !== password) {
-        showToast("بيانات الدخول غير صحيحة");
+        showToast("البريد أو كلمة السر غير صحيحة");
         return;
       }
 
-      setActiveSession({ email: found.email, username: found.username }, true);
+      setActiveSession({ email: found.email }, true);
     });
 
     document.getElementById("order-form").addEventListener("submit", async (e) => {
@@ -296,7 +384,6 @@
           senderName,
           transferRef,
           customerEmail,
-          customerUsername: currentUser ? currentUser.username : senderName,
           status: "PENDING",
           gemsCode: "",
           adminComment: "",
@@ -390,7 +477,7 @@
             <div class="order-top">
               <div>
                 <h4>${escapeHtml(o.service)}</h4>
-                <div class="muted">${escapeHtml(o.customerUsername || o.senderName)} — ${escapeHtml(o.playerId)}</div>
+                <div class="muted">${escapeHtml(o.customerEmail || o.senderName)} — ${escapeHtml(o.playerId)}</div>
                 <div class="muted">${escapeHtml(o.transferRef || "")}</div>
               </div>
               <span class="status-badge ${isApproved ? "status-approved" : "status-pending"}">
@@ -567,6 +654,32 @@
       box-shadow: 0 20px 36px rgba(255, 46, 121, 0.22);
     }
 
+    .auth-box-wrap {
+      max-width: 440px;
+      margin: 0 auto 24px;
+    }
+
+    .mode-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 126, 179, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--crimson), var(--pink));
+      border-color: transparent;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -602,6 +715,33 @@
       font-weight: 700;
     }
 
+    .product-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 126, 179, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 126, 179, 0.35);
+    }
+
     .tag {
       display: inline-block;
       background: rgba(255, 46, 121, 0.2);
@@ -609,7 +749,6 @@
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.8rem;
-      margin-bottom: 8px;
     }
 
     .price {
@@ -832,7 +971,7 @@
 
   <div class="marquee-bar">
     <div class="marquee-track">
-      (صلوا على النبي) — EZO Story — Free Fire • PUBG • TikTok • Netflix • Shahid — (صلوا على النبي)
+      (صلوا على النبي) — EZO Story — Free Fire • PUBG • Netflix • Shahid • TikTok — (صلوا على النبي)
     </div>
   </div>
 
@@ -842,61 +981,62 @@
       <div id="user-status-box"></div>
     </header>
 
-    <!-- بوابة الدخول فقط قبل فتح المتجر -->
-    <section id="auth-gate-section" class="grid-2">
+    <section id="auth-gate-section" class="auth-box-wrap">
       <div class="card-3d">
-        <form id="login-form" autocomplete="on">
-          <label>
-            البريد الإلكتروني أو اسم المستخدم
-            <input type="text" id="login-identifier" name="username" autocomplete="username" required />
-          </label>
-          <label>
-            كلمة المرور
-            <input type="password" id="login-password" name="current-password" autocomplete="current-password" required />
-          </label>
-          <button type="submit" class="btn-primary">تسجيل الدخول</button>
-        </form>
-      </div>
-
-      <div class="card-3d">
-        <label>
-          البريد الإلكتروني
-          <input type="email" id="reg-email" name="email" autocomplete="email" />
-        </label>
-        <button type="button" class="btn-secondary" id="send-otp-btn">إرسال الكود</button>
-
-        <div id="otp-verify-step" class="sub-step hidden">
-          <label>
-            رمز التحقق
-            <input type="text" id="reg-otp-input" inputmode="numeric" maxlength="6" />
-          </label>
-          <button type="button" class="btn-secondary" id="verify-otp-btn">تأكيد الكود</button>
+        <div class="mode-switch-row">
+          <button type="button" id="tab-login-btn" class="mode-btn active">تسجيل الدخول</button>
+          <button type="button" id="tab-signup-btn" class="mode-btn">إنشاء حساب</button>
         </div>
 
-        <div id="create-password-step" class="sub-step hidden">
+        <div id="login-mode-box">
+          <form id="login-form" autocomplete="on">
+            <label>
+              البريد الإلكتروني
+              <input type="email" id="login-email" name="email" autocomplete="email" required />
+            </label>
+            <label>
+              كلمة السر
+              <input type="password" id="login-password" name="current-password" autocomplete="current-password" required />
+            </label>
+            <button type="submit" class="btn-primary">تسجيل الدخول</button>
+          </form>
+        </div>
+
+        <div id="signup-mode-box" class="hidden">
           <label>
-            اسم المستخدم
-            <input type="text" id="reg-username" autocomplete="username" />
+            البريد الإلكتروني
+            <input type="email" id="reg-email" name="email" autocomplete="email" />
           </label>
-          <label>
-            كلمة المرور
-            <input type="password" id="reg-password" autocomplete="new-password" />
-          </label>
-          <button type="button" class="btn-primary" id="save-account-btn">حفظ الحساب</button>
+          <button type="button" class="btn-secondary" id="send-otp-btn">إرسال الكود</button>
+
+          <div id="otp-verify-step" class="sub-step hidden">
+            <label>
+              الكود
+              <input type="text" id="reg-otp-input" inputmode="numeric" maxlength="6" />
+            </label>
+            <button type="button" class="btn-secondary" id="verify-otp-btn">تأكيد الكود</button>
+          </div>
+
+          <div id="create-password-step" class="sub-step hidden">
+            <label>
+              كلمة السر
+              <input type="password" id="reg-password" autocomplete="new-password" />
+            </label>
+            <button type="button" class="btn-primary" id="save-account-btn">حفظ الحساب</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- المتجر من جوة: يظهر بعد تسجيل الدخول وحركة الطفل -->
     <div id="store-inside-section" class="hidden">
       <section>
         <div class="filter-row">
           <button type="button" class="filter-btn active" data-game="ALL">الكل</button>
           <button type="button" class="filter-btn" data-game="Free Fire">Free Fire</button>
           <button type="button" class="filter-btn" data-game="PUBG">PUBG</button>
-          <button type="button" class="filter-btn" data-game="TikTok">TikTok</button>
           <button type="button" class="filter-btn" data-game="Netflix">Netflix</button>
           <button type="button" class="filter-btn" data-game="Shahid">Shahid</button>
+          <button type="button" class="filter-btn" data-game="TikTok">TikTok</button>
         </div>
         <div id="products-grid" class="products-grid"></div>
       </section>
@@ -920,4 +1060,30 @@
               <input type="text" id="order-sender-name" required />
             </label>
             <label>
- 
+              مرجع التحويل
+              <input type="text" id="order-transfer-ref" />
+            </label>
+            <label>
+              البريد الإلكتروني
+              <input type="email" id="order-email" />
+            </label>
+            <button type="submit" class="btn-primary">إرسال الطلب</button>
+          </form>
+        </div>
+
+        <div class="card-3d">
+          <div id="customer-orders-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="admin-vault-section" class="card-3d hidden">
+      <div id="admin-auth-box">
+        <label>
+          كلمة المرور
+          <input type="password" id="admin-pass-input" />
+        </label>
+        <button type="button" class="btn-primary" id="admin-unlock-btn">دخول</button>
+      </div>
+
+      <div id="admin-orders-panel" class="hidden">
