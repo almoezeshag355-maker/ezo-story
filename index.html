@@ -4,1187 +4,795 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EZO Story - متجر الخدمات الرقمية</title>
-  <style>
-    :root {
-      --rose-bright: #ff2e7e;
-      --crimson: #d81b56;
-      --crimson-dark: #8e0d38;
-      --crimson-deep: #630624;
-      --rose-soft: #1a0712;
-      --surface: #280b1c;
-      --surface-2: #3b1029;
-      --border: rgba(255, 110, 168, 0.34);
-      --accent-soft: #ff9ec4;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --danger: #ef4444;
-      --text: #fff5f9;
-      --muted: #e3b2c6;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Tahoma, Arial, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at top right, rgba(255, 46, 126, 0.24), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(216, 27, 86, 0.2), transparent 50%),
-        var(--rose-soft);
-      color: var(--text);
-      padding-bottom: 44px;
-    }
-
-    .marquee-wrap {
-      background: linear-gradient(90deg, var(--crimson-dark), var(--crimson), var(--rose-bright), var(--crimson));
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 10px 0;
-      overflow: hidden;
-      white-space: nowrap;
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      box-shadow: 0 4px 16px rgba(216, 27, 86, 0.35);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .marquee-inner {
-      display: inline-block;
-      padding-right: 100%;
-      animation: tickerMove 25s linear infinite;
-    }
-
-    @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(100%); }
-    }
-
-    .container {
-      max-width: 880px;
-      margin: 16px auto;
-      padding: 0 12px;
-    }
-
-    .card {
-      background: linear-gradient(180deg, var(--surface) 0%, #1d0714 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .auth-box {
-      max-width: 460px;
-      margin: 22px auto;
-    }
-
-    .btn {
-      background: linear-gradient(180deg, #4d1536 0%, var(--surface-2) 100%);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 3px 0 rgba(35, 5, 20, 0.9);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      filter: brightness(1.08);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 rgba(35, 5, 20, 0.9);
-    }
-
-    .btn.active,
-    .btn-crimson {
-      background: linear-gradient(180deg, var(--rose-bright) 0%, var(--crimson) 55%, var(--crimson-dark) 100%);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.3);
-      box-shadow: 0 4px 0 var(--crimson-deep), 0 7px 14px rgba(216, 27, 86, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
-
-    .btn.active:active,
-    .btn-crimson:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--crimson-deep);
-    }
-
-    .btn-google {
-      width: 100%;
-      background: #ffffff;
-      color: #1f2937;
-      border: none;
-      padding: 11px 12px;
-      border-radius: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 0 #cbd5e1, 0 6px 14px rgba(0, 0, 0, 0.25);
-    }
-
-    .btn-google:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #cbd5e1;
-    }
-
-    .btn-green {
-      width: 100%;
-      background: linear-gradient(180deg, #34d399 0%, var(--emerald) 60%, #059669 100%);
-      color: #042f2e;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 12px;
-      border-radius: 11px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #065f46, 0 7px 16px rgba(16, 185, 129, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    .btn-green:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #065f46;
-    }
-
-    .btn-amber {
-      background: linear-gradient(180deg, #fbbf24 0%, var(--amber) 60%, #d97706 100%);
-      color: #1c1917;
-      border: none;
-      padding: 7px 11px;
-      border-radius: 9px;
-      font-weight: 800;
-      font-size: 0.82rem;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #92400e;
-    }
-
-    .btn-amber:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #92400e;
-    }
-
-    .btn-danger {
-      background: linear-gradient(180deg, #f87171 0%, var(--danger) 60%, #b91c1c 100%);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #7f1d1d;
-    }
-
-    .btn-danger:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #7f1d1d;
-    }
-
-    button:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .divider {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin: 12px 0;
-    }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-      gap: 10px;
-    }
-
-    .item {
-      background: rgba(18, 5, 13, 0.82);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .logo {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 900;
-      margin-left: 5px;
-    }
-
-    .ff { background: #ea580c; color: #fff; }
-    .pubg { background: #eab308; color: #111; }
-    .tt { background: #090d16; color: #22d3ee; border: 1px solid #22d3ee; }
-    .nf { background: #dc2626; color: #fff; }
-    .sh { background: #10b981; color: #052e16; }
-    .db { background: var(--rose-bright); color: #fff; }
-
-    .price {
-      color: var(--accent-soft);
-      font-weight: 800;
-    }
-
-    .field {
-      margin-bottom: 11px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(14, 4, 10, 0.9);
-      color: var(--text);
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    .field input:focus {
-      border-color: var(--rose-bright);
-      box-shadow: 0 0 0 3px rgba(255, 46, 126, 0.2);
-    }
-
-    .order-card {
-      background: rgba(18, 5, 13, 0.82);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .banner-notify {
-      background: rgba(255, 46, 126, 0.16);
-      border: 1px solid var(--rose-bright);
-      color: var(--accent-soft);
-      padding: 10px 12px;
-      border-radius: 11px;
-      margin-bottom: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--accent-soft);
-      text-align: center;
-      line-height: 1.5;
-    }
-
-    .otp-box {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-  </style>
-
-  <!-- Firebase Auth & Firestore (Compat) + EmailJS -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script>
-    const EMAILJS_PUBLIC_KEY = "KF_Vi5Ah2FU3CYagn";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, doc, updateDoc,
+      query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // إعدادات EmailJS المعتمدة
     const EMAILJS_SERVICE_ID = "service_qjdw82r";
     const EMAILJS_TEMPLATE_ID = "template_44zzryj";
+    const EMAILJS_PUBLIC_KEY = "KF_Vi5Ah2FU3CYagn";
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
-    let auth = null;
-    let db = null;
-    let dbReadyMessage = "جاري فحص الاتصال بقاعدة البيانات...";
+    // إعدادات Firebase لمشروع ezo-stor
+    const firebaseConfig = {
+      apiKey: "REPLACE_WITH_YOUR_FIREBASE_API_KEY",
+      authDomain: "ezo-stor.firebaseapp.com",
+      projectId: "ezo-stor",
+      storageBucket: "ezo-stor.appspot.com",
+      messagingSenderId: "REPLACE_WITH_SENDER_ID",
+      appId: "REPLACE_WITH_APP_ID"
+    };
 
-    try {
-      const firebaseConfig = {
-        apiKey: "AIzaSyCshFmh8qFPB3_FGvNdIlyLur7OCn2uEjw",
-        authDomain: "ezo-stor.firebaseapp.com",
-        projectId: "ezo-stor",
-        storageBucket: "ezo-stor.firebasestorage.app",
-        messagingSenderId: "620750797797",
-        appId: "1:620750797797:web:7054f7ad7f96d85849cd0c"
-      };
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const ADMIN_PASSWORD = "Almoez125$";
+    const STORAGE_SESSION_KEY = "ezo_story_session_v1";
+    const STORAGE_USERS_KEY = "ezo_story_users_v1";
+
+    const PRODUCTS = [
+      { id: "ff-110", game: "Free Fire", title: "110 جوهرة شحن فوري", price: "3500 SDG" },
+      { id: "ff-530", game: "Free Fire", title: "530 جوهرة + مكافأة", price: "16000 SDG" },
+      { id: "pubg-60", game: "PUBG", title: "60 شدة UC", price: "3200 SDG" },
+      { id: "pubg-325", game: "PUBG", title: "325 شدة UC", price: "15500 SDG" },
+      { id: "tt-100", game: "TikTok", title: "100 عملة تيك توك", price: "4000 SDG" },
+      { id: "nf-1m", game: "Netflix", title: "اشتراك Netflix شهر (حساب خاص)", price: "18000 SDG" },
+      { id: "sh-1m", game: "Shahid", title: "اشتراك Shahid VIP شهر", price: "14000 SDG" }
+    ];
+
+    let pendingOtpCode = null;
+    let pendingOtpEmail = null;
+    let currentUser = null;
+    let isAdminUnlocked = false;
+    let unsubscribeOrders = null;
+
+    function getSavedUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || "{}");
+      } catch {
+        return {};
       }
-      auth = firebase.auth();
-      db = firebase.firestore();
-      dbReadyMessage = "تم تهيئة قاعدة البيانات (ezo-stor) بنجاح.";
-    } catch (e) {
-      dbReadyMessage = "تنبيه التهيئة: " + e.message;
     }
 
-    try {
-      if (window.emailjs) {
-        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    function saveUsersMap(map) {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(map));
+    }
+
+    function setActiveSession(userObj) {
+      currentUser = userObj;
+      if (userObj) {
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(userObj));
+      } else {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
       }
-    } catch (e) {}
-  </script>
-</head>
-<body>
+      renderAuthBanner();
+      renderCustomerOrders();
+    }
 
-  <div class="marquee-wrap">
-    <div class="marquee-inner">
-      مرحبا بكم في متجر EZO Story .. تم إضافة عملات تيك توك و اشتراكات شاهد و نتفلكس و شدات بوبجي وجواهر فري فاير (صلوا على النبي)
-    </div>
-  </div>
+    function loadInitialSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+        if (raw) {
+          currentUser = JSON.parse(raw);
+        }
+      } catch {
+        currentUser = null;
+      }
+      renderAuthBanner();
+    }
 
-  <!-- 1) بوابة الإدارة المستقلة (?panel=ezo_secure_9062581 أو #/ezo-vault-8842) -->
-  <div id="adminGateScreen" class="container hidden">
-    <div class="card auth-box">
-      <div style="text-align:center; margin-bottom:14px;">
-        <h1 style="color:var(--accent-soft); font-size:1.6rem;">دخول الإدارة — EZO Story</h1>
-        <p style="color:var(--muted); font-size:0.86rem; margin-top:4px;">أدخل كلمة السر الخاصة بالإدارة للوصول إلى الطلبات والمنتجات</p>
-      </div>
-      <div class="field">
-        <label>كلمة السر الإدارية *</label>
-        <input type="password" id="admPassInput" placeholder="أدخل كلمة السر" onkeydown="if (event.key === 'Enter') verifyAdminPass();" />
-      </div>
-      <button type="button" class="btn btn-crimson" style="width:100%; padding:11px;" onclick="verifyAdminPass()">دخول لوحة الإدارة</button>
-    </div>
-  </div>
-
-  <!-- 2) لوحة الإدارة بعد التحقق -->
-  <div id="adminDashboardScreen" class="container hidden">
-    <div class="card">
-      <div class="row">
-        <div>
-          <h1 style="color:var(--accent-soft);">لوحة إدارة EZO Story</h1>
-          <small style="color:var(--muted);">إدارة الطلبات والمنتجات عبر قاعدة البيانات</small>
-        </div>
-        <div class="row">
-          <button class="btn" onclick="refreshAdminData()">تحديث البيانات</button>
-          <button class="btn-danger" onclick="lockAdmin()">قفل الإدارة</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-bottom:10px; color:var(--accent-soft);">إضافة باقة / منتج جديد (يُحفظ في قاعدة البيانات)</h3>
-      <div class="field">
-        <label>القسم (مثال: فري فاير، ببجي، تيك توك، نتفلكس، شاهد)</label>
-        <input type="text" id="newProdCat" placeholder="مثال: فري فاير" />
-      </div>
-      <div class="field">
-        <label>اسم الباقة / المنتج *</label>
-        <input type="text" id="newProdName" placeholder="مثال: باقة 520 جوهرة" />
-      </div>
-      <div class="field">
-        <label>السعر *</label>
-        <input type="number" id="newProdPrice" placeholder="مثال: 60000" />
-      </div>
-      <button type="button" class="btn btn-crimson" style="width:100%; padding:11px;" onclick="addCustomProduct()">حفظ المنتج في قاعدة البيانات</button>
-      <div id="adminProdMsg" class="status-msg"></div>
-    </div>
-
-    <div class="card">
-      <div class="banner-notify" id="admNotifyBanner">جاري تحميل الطلبات من قاعدة البيانات...</div>
-      <div id="admOrdersBox"></div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-bottom:10px; color:var(--accent-soft);">المنتجات المضافة في قاعدة البيانات</h3>
-      <div id="admCustomProdsBox"></div>
-    </div>
-  </div>
-
-  <!-- 3) بوابة دخول الزبائن بحساب قوقل أو كود التحقق عبر البريد -->
-  <div id="customerGateScreen" class="container">
-    <div class="card auth-box">
-      <div style="text-align:center; margin-bottom:14px;">
-        <h1 style="color:var(--accent-soft); font-size:1.7rem;">EZO Story</h1>
-        <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">سجّل دخولك بحساب قوقل أو برمز التحقق المرسل لبريدك</p>
-      </div>
-
-      <button type="button" class="btn-google" id="btnGoogleSignIn" onclick="signInWithGoogle()">
-        <span>G</span>
-        <span>تسجيل الدخول بحساب قوقل</span>
-      </button>
-
-      <div class="divider">— أو إرسال كود التحقق إلى البريد الإلكتروني —</div>
-
-      <form id="sendOtpForm">
-        <div class="field">
-          <label>البريد الإلكتروني *</label>
-          <input type="email" id="authEmail" required placeholder="example@gmail.com" />
-        </div>
-        <button type="submit" class="btn-green" id="btnSendOtp">إرسال رمز التحقق إلى البريد</button>
-      </form>
-
-      <div id="otpVerifyBox" class="otp-box hidden">
-        <div class="field">
-          <label>أدخل رمز التحقق المرسل إلى بريدك *</label>
-          <input type="text" id="otpInput" maxlength="6" placeholder="مثال: 482910" inputmode="numeric" />
-        </div>
-        <button type="button" class="btn btn-crimson" style="width:100%; padding:11px;" onclick="verifyOtpCode()">تأكيد الرمز ودخول المتجر</button>
-      </div>
-
-      <div id="authMsg" class="status-msg"></div>
-      <div id="gateDbStatus" class="status-msg" style="color:var(--muted); font-size:0.78rem;"></div>
-    </div>
-  </div>
-
-  <!-- 4) واجهة المتجر للزبائن -->
-  <div id="customerAppScreen" class="container hidden">
-    <div class="card">
-      <div class="row">
-        <div>
-          <h1 style="color:var(--accent-soft);">EZO Story</h1>
-          <small style="color:var(--muted);">المستخدم: <strong id="activeUserLabel" style="color:#fff;"></strong></small>
-        </div>
-        <div class="row">
-          <div style="text-align:left; font-size:13px;">
-            <div>بنكك: <strong>9062581</strong> <button class="btn" style="padding:4px 8px; font-size:12px;" onclick="copyAcc()">نسخ</button></div>
-            <div style="color:var(--muted);">المعز أحمد عبدالله إسحاق</div>
+    function renderAuthBanner() {
+      const box = document.getElementById("user-status-box");
+      if (currentUser) {
+        box.innerHTML = `
+          <div class="session-pill">
+            <span>مرحباً <strong>${escapeHtml(currentUser.username)}</strong> (${escapeHtml(currentUser.email)})</span>
+            <button type="button" class="btn-secondary" id="logout-btn">تسجيل خروج</button>
           </div>
-          <button class="btn" onclick="logoutUser()">خروج</button>
-        </div>
-      </div>
-
-      <div class="nav">
-        <button class="btn active" id="tab-store" onclick="showTab('store')">المتجر</button>
-        <button class="btn" id="tab-cart" onclick="showTab('cart')">السلة (<span id="cartCnt">0</span>)</button>
-        <button class="btn" id="tab-acc" onclick="showTab('acc')">طلباتي</button>
-      </div>
-    </div>
-
-    <div id="sec-store" class="card">
-      <h3 style="margin-bottom:10px;">الأقسام والباقات</h3>
-      <div class="cats" id="catBox"></div>
-      <div class="grid" id="prodBox"></div>
-    </div>
-
-    <div id="sec-cart" class="card hidden">
-      <div class="row" style="margin-bottom:10px;">
-        <h3>سلة المشتريات</h3>
-        <strong class="price" id="cartSum">الإجمالي: 0</strong>
-      </div>
-      <div id="cartBox"></div>
-
-      <form id="orderForm" style="margin-top:14px;">
-        <div class="field">
-          <label>معرف الحساب / ID المطلوب شحنه *</label>
-          <input type="text" id="cTarget" required placeholder="أدخل ID اللاعب أو حساب تيك توك / نتفلكس / شاهد" />
-        </div>
-        <div class="field">
-          <label>ملاحظة التحويل (اختياري)</label>
-          <input type="text" id="cNote" placeholder="مثال: تم التحويل إلى حساب بنكك 9062581" />
-        </div>
-        <div class="field">
-          <label>إرفاق صورة إشعار التحويل</label>
-          <input type="file" id="cImg" accept="image/*" />
-          <img id="cPreview" style="max-width:160px; margin-top:8px; border-radius:8px; display:none;" />
-        </div>
-        <button type="submit" class="btn-green" id="btnSubmitOrder">إرسال الطلب إلى قاعدة البيانات</button>
-      </form>
-    </div>
-
-    <div id="sec-acc" class="card hidden">
-      <div class="row" style="margin-bottom:10px;">
-        <h3>متابعة طلباتي</h3>
-        <button class="btn" style="padding:5px 10px; font-size:0.8rem;" onclick="drawCustomerOrders()">تحديث الطلبات</button>
-      </div>
-      <div id="custOrdersBox"></div>
-    </div>
-  </div>
-
-  <script>
-    const ACC = "9062581";
-    const ADMIN_PASS = "Almoez125$";
-    const SECRET_PANEL_KEY = "ezo_secure_9062581";
-
-    function safeGetStorage(key, fallback) {
-      try {
-        return localStorage.getItem(key) ?? fallback;
-      } catch (e) {
-        return fallback;
+        `;
+        document.getElementById("logout-btn").addEventListener("click", () => {
+          setActiveSession(null);
+          showToast("تم تسجيل الخروج؛ يمكنك الدخول لاحقاً بكلمة السر بسهولة.");
+        });
+      } else {
+        box.innerHTML = `<span class="muted">غير مسجل دخول حالياً</span>`;
       }
     }
 
-    function safeSetStorage(key, val) {
-      try {
-        localStorage.setItem(key, val);
-      } catch (e) {}
+    function renderProducts(filterGame = "ALL") {
+      const grid = document.getElementById("products-grid");
+      const filtered = filterGame === "ALL"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.game === filterGame);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="card-3d product-card">
+          <span class="tag">${escapeHtml(item.game)}</span>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p class="price">${escapeHtml(item.price)}</p>
+          <button type="button" class="btn-primary select-product-btn" data-id="${item.id}">
+            اطلب الآن
+          </button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".select-product-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const prod = PRODUCTS.find(p => p.id === btn.dataset.id);
+          if (!prod) return;
+          document.getElementById("order-service").value = `${prod.game} - ${prod.title} (${prod.price})`;
+          document.getElementById("order-section").scrollIntoView({ behavior: "smooth" });
+          showToast(`تم اختيار: ${prod.title}`);
+        });
+      });
     }
 
-    function safeRemoveStorage(key) {
-      try {
-        localStorage.removeItem(key);
-      } catch (e) {}
-    }
+    // إرسال كود OTP عبر EmailJS بالمتغير {{otp_code}}
+    document.getElementById("send-otp-btn").addEventListener("click", async () => {
+      const email = document.getElementById("reg-email").value.trim();
+      if (!email || !email.includes("@")) {
+        showToast("أدخل بريداً إلكترونياً صحيحاً أولاً.");
+        return;
+      }
+      const otp = String(Math.floor(100000 + Math.random() * 900000));
+      pendingOtpCode = otp;
+      pendingOtpEmail = email;
 
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: email,
+          email: email,
+          otp_code: otp
+        });
+        document.getElementById("otp-verify-step").classList.remove("hidden");
+        showToast("تم إرسال رمز التحقق إلى بريدك الإلكتروني.");
+      } catch (err) {
+        console.error(err);
+        showToast("تعذر إرسال الرمز عبر EmailJS، راجع إعدادات القالب أو الشبكة.");
+      }
+    });
+
+    // التحقق من الرمز مرة واحدة ثم إنشاء اسم المستخدم وكلمة المرور وحفظها
+    document.getElementById("verify-otp-btn").addEventListener("click", () => {
+      const codeInput = document.getElementById("reg-otp-input").value.trim();
+      if (!pendingOtpCode || codeInput !== pendingOtpCode) {
+        showToast("رمز التحقق غير صحيح، تأكد من الرمز المرسل.");
+        return;
+      }
+      document.getElementById("create-password-step").classList.remove("hidden");
+      showToast("تم تأكيد البريد! أنشئ الآن اسم المستخدم وكلمة المرور.");
+    });
+
+    document.getElementById("save-account-btn").addEventListener("click", () => {
+      const username = document.getElementById("reg-username").value.trim();
+      const password = document.getElementById("reg-password").value;
+      if (!pendingOtpEmail) {
+        showToast("ابدأ بتأكيد البريد الإلكتروني أولاً.");
+        return;
+      }
+      if (!username || password.length < 4) {
+        showToast("أدخل اسم مستخدم وكلمة مرور (4 أحرف أو أكثر).");
+        return;
+      }
+
+      const users = getSavedUsers();
+      const record = {
+        email: pendingOtpEmail.toLowerCase(),
+        username,
+        password,
+        verifiedAt: new Date().toISOString()
+      };
+      users[record.email] = record;
+      users[username.toLowerCase()] = record;
+      saveUsersMap(users);
+
+      pendingOtpCode = null;
+      document.getElementById("reg-otp-input").value = "";
+      document.getElementById("otp-verify-step").classList.add("hidden");
+      document.getElementById("create-password-step").classList.add("hidden");
+
+      setActiveSession({ email: record.email, username: record.username });
+      showToast("تم إنشاء الحساب وحفظه؛ في المرات القادمة ادخل مباشرة بكلمة السر.");
+    });
+
+    // تسجيل الدخول المباشر بكلمة السر (بدون كود) مع حفظ الجلسة في المتصفح
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const identifier = document.getElementById("login-identifier").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+
+      const users = getSavedUsers();
+      const found = users[identifier];
+
+      if (!found || found.password !== password) {
+        showToast("بيانات الدخول غير مطابقة، أو أكمل تفعيل الحساب بالكود أولاً.");
+        return;
+      }
+
+      setActiveSession({ email: found.email, username: found.username });
+      showToast(`أهلاً بك ${found.username}، تم تسجيل الدخول وحفظ جلستك.`);
+    });
+
+    // إرسال طلب جديد إلى Cloud Firestore
+    document.getElementById("order-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const service = document.getElementById("order-service").value.trim();
+      const playerId = document.getElementById("order-player-id").value.trim();
+      const senderName = document.getElementById("order-sender-name").value.trim();
+      const transferRef = document.getElementById("order-transfer-ref").value.trim();
+      const customerEmail = (currentUser && currentUser.email) || document.getElementById("order-email").value.trim();
+
+      if (!service || !playerId || !senderName) {
+        showToast("أكمل بيانات الخدمة ورقم الحساب/الآيدي واسم المحول.");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "orders"), {
+          service,
+          playerId,
+          senderName,
+          transferRef,
+          customerEmail,
+          customerUsername: currentUser ? currentUser.username : senderName,
+          status: "PENDING",
+          gemsCode: "",
+          adminComment: "",
+          createdAt: serverTimestamp()
+        });
+
+        e.target.reset();
+        showToast("تم إرسال طلبك بنجاح! بانتظار مراجعة الإدارة وتأكيد التحويل.");
+      } catch (err) {
+        console.error(err);
+        showToast("حدث خطأ أثناء حفظ الطلب في قاعدة البيانات.");
+      }
+    });
+
+    // فحص مسار لوحة الإدارة (?panel=ezo_secure_9062581 أو #/ezo-vault-8842)
     function checkAdminRoute() {
-      try {
-        const hasQueryKey = new URLSearchParams(window.location.search).get("panel") === SECRET_PANEL_KEY;
-        const hasHashKey = (window.location.hash || "").includes("ezo-vault-8842");
-        return hasQueryKey || hasHashKey;
-      } catch (e) {
-        return false;
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash || "";
+      if (params.get("panel") === "ezo_secure_9062581" || hash.includes("/ezo-vault-8842")) {
+        document.getElementById("admin-vault-section").classList.remove("hidden");
       }
     }
 
-    const CATS = [
-      { k: "all", n: "الكل", cls: "" },
-      { k: "فري فاير", n: "فري فاير", cls: "ff", tag: "FF" },
-      { k: "ببجي", n: "شدات ببجي", cls: "pubg", tag: "PUBG" },
-      { k: "تيك توك", n: "عملات تيك توك", cls: "tt", tag: "♪" },
-      { k: "نتفلكس", n: "نتفلكس", cls: "nf", tag: "N" },
-      { k: "شاهد", n: "شاهد", cls: "sh", tag: "S" }
-    ];
-
-    const BASE_ITEMS = [
-      { id: "1", cat: "فري فاير", cls: "ff", tag: "FF", name: "عضوية أسبوعية", price: 16000 },
-      { id: "2", cat: "فري فاير", cls: "ff", tag: "FF", name: "عضوية شهرية", price: 95000 },
-      { id: "3", cat: "فري فاير", cls: "ff", tag: "FF", name: "100 جوهرة", price: 11500 },
-      { id: "4", cat: "فري فاير", cls: "ff", tag: "FF", name: "200 جوهرة", price: 23000 },
-      { id: "5", cat: "فري فاير", cls: "ff", tag: "FF", name: "400 جوهرة", price: 46000 },
-      { id: "6", cat: "فري فاير", cls: "ff", tag: "FF", name: "1040 جوهرة", price: 119600 },
-      { id: "7", cat: "فري فاير", cls: "ff", tag: "FF", name: "2200 جوهرة", price: 253000 },
-
-      { id: "8", cat: "ببجي", cls: "pubg", tag: "PUBG", name: "60 شدة UC", price: 11500 },
-      { id: "9", cat: "ببجي", cls: "pubg", tag: "PUBG", name: "120 شدة UC", price: 23000 },
-      { id: "10", cat: "ببجي", cls: "pubg", tag: "PUBG", name: "325 شدة UC", price: 46000 },
-      { id: "11", cat: "ببجي", cls: "pubg", tag: "PUBG", name: "660 شدة UC", price: 95000 },
-
-      { id: "12", cat: "تيك توك", cls: "tt", tag: "♪", name: "100 عملة تيك توك", price: 11500 },
-      { id: "13", cat: "تيك توك", cls: "tt", tag: "♪", name: "200 عملة تيك توك", price: 23000 },
-      { id: "14", cat: "تيك توك", cls: "tt", tag: "♪", name: "400 عملة تيك توك", price: 46000 },
-      { id: "15", cat: "تيك توك", cls: "tt", tag: "♪", name: "1000 عملة تيك توك", price: 115000 },
-
-      { id: "16", cat: "نتفلكس", cls: "nf", tag: "N", name: "اشتراك نتفلكس أسبوع", price: 16000 },
-      { id: "17", cat: "نتفلكس", cls: "nf", tag: "N", name: "اشتراك نتفلكس شهر", price: 95000 },
-
-      { id: "18", cat: "شاهد", cls: "sh", tag: "S", name: "اشتراك شاهد أسبوع", price: 16000 },
-      { id: "19", cat: "شاهد", cls: "sh", tag: "S", name: "اشتراك شاهد شهر", price: 95000 }
-    ];
-
-    function parseSafeJson(raw, fallback) {
-      try {
-        return JSON.parse(raw);
-      } catch (e) {
-        return fallback;
+    document.getElementById("admin-unlock-btn").addEventListener("click", () => {
+      const pass = document.getElementById("admin-pass-input").value;
+      if (pass !== ADMIN_PASSWORD) {
+        showToast("كلمة مرور الإدارة غير صحيحة.");
+        return;
       }
+      isAdminUnlocked = true;
+      document.getElementById("admin-auth-box").classList.add("hidden");
+      document.getElementById("admin-orders-panel").classList.remove("hidden");
+      startOrdersListener();
+      showToast("تم فتح خزنة الإدارة بنجاح.");
+    });
+
+    function startOrdersListener() {
+      if (unsubscribeOrders) unsubscribeOrders();
+      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      unsubscribeOrders = onSnapshot(q, (snapshot) => {
+        const orders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAdminOrders(orders);
+        renderCustomerOrdersList(orders);
+      });
     }
 
-    let currentUser = safeGetStorage("ezo_verified_email_v1", "");
-    let pendingOtpCode = "";
-    let pendingOtpEmail = "";
-    let otpExpiresAt = 0;
-    let curCat = "all";
-    let cart = parseSafeJson(safeGetStorage("ezo_cart_v5", "[]"), []);
-    let allItems = [...BASE_ITEMS];
-    let customDbProducts = [];
-    let orders = [];
-    let receiptImg = "";
-    let admUnlocked = false;
-    let failedAttempts = 0;
-    let lockUntil = 0;
-
-    function fmt(n) {
-      return Number(n).toLocaleString("en-US");
+    function renderCustomerOrders() {
+      startOrdersListener();
     }
 
-    function escapeHtml(text) {
-      return String(text || "")
+    function renderCustomerOrdersList(orders) {
+      const container = document.getElementById("customer-orders-list");
+      const myEmail = currentUser?.email?.toLowerCase() || "";
+      const mine = myEmail
+        ? orders.filter(o => (o.customerEmail || "").toLowerCase() === myEmail)
+        : orders.slice(0, 5);
+
+      if (!mine.length) {
+        container.innerHTML = `<p class="muted">لا توجد طلبات معروضة حالياً.</p>`;
+        return;
+      }
+
+      container.innerHTML = mine.map(o => {
+        const approved = o.status === "APPROVED";
+        return `
+          <div class="order-item ${approved ? "approved-border" : ""}">
+            <div class="order-top">
+              <strong>${escapeHtml(o.service)}</strong>
+              <span class="status-badge ${approved ? "status-approved" : "status-pending"}">
+                ${approved ? "✔ تمت الموافقة" : "قيد المراجعة"}
+              </span>
+            </div>
+            <p class="muted">الحساب/ID: ${escapeHtml(o.playerId)} | المحول: ${escapeHtml(o.senderName)}</p>
+            ${o.gemsCode ? `<div class="code-box">كود الجواهر / الشحن: <code>${escapeHtml(o.gemsCode)}</code></div>` : ""}
+            ${o.adminComment ? `<div class="comment-box">تعليق الإدارة: ${escapeHtml(o.adminComment)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // في لوحة الإدارة: علامة خضراء عند الموافقة + خانة كود الجواهر + خانة تعليق الإدارة للزبون
+    function renderAdminOrders(orders) {
+      if (!isAdminUnlocked) return;
+      const list = document.getElementById("admin-orders-list");
+      if (!orders.length) {
+        list.innerHTML = `<p class="muted">لا توجد طلبات بعد.</p>`;
+        return;
+      }
+
+      list.innerHTML = orders.map(o => {
+        const isApproved = o.status === "APPROVED";
+        return `
+          <div class="card-3d admin-order-card ${isApproved ? "approved-border" : ""}" data-order-id="${o.id}">
+            <div class="order-top">
+              <div>
+                <h4>${escapeHtml(o.service)}</h4>
+                <p class="muted">الزبون: ${escapeHtml(o.customerUsername || o.senderName)} (${escapeHtml(o.customerEmail || "-")})</p>
+                <p class="muted">ID / الحساب: <strong>${escapeHtml(o.playerId)}</strong> | مرجع التحويل: <strong>${escapeHtml(o.transferRef || "-")}</strong></p>
+              </div>
+              <span class="status-badge ${isApproved ? "status-approved" : "status-pending"}">
+                ${isApproved ? "✔ تمت الموافقة" : "بانتظار التأكيد"}
+              </span>
+            </div>
+
+            <div class="admin-fields">
+              <label>
+                كود الجواهر / الشحن:
+                <input type="text" class="gems-code-input" value="${escapeAttr(o.gemsCode || "")}" placeholder="أدخل كود الجواهر هنا..." />
+              </label>
+              <label>
+                تعليق الإدارة للزبون:
+                <input type="text" class="admin-comment-input" value="${escapeAttr(o.adminComment || "")}" placeholder="اكتب تعليقك للزبون (اختياري)..." />
+              </label>
+            </div>
+
+            <div class="admin-actions">
+              <button type="button" class="btn-approve">✔ تأكيد التحويل والموافقة</button>
+              <button type="button" class="btn-save-note">حفظ الكود والتعليق</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".admin-order-card").forEach(card => {
+        const orderId = card.dataset.orderId;
+        const gemsInput = card.querySelector(".gems-code-input");
+        const commentInput = card.querySelector(".admin-comment-input");
+
+        card.querySelector(".btn-approve").addEventListener("click", async () => {
+          try {
+            await updateDoc(doc(db, "orders", orderId), {
+              status: "APPROVED",
+              gemsCode: gemsInput.value.trim(),
+              adminComment: commentInput.value.trim(),
+              approvedAt: serverTimestamp()
+            });
+            showToast("✔ تمت الموافقة وتفعيل العلامة الخضراء وحفظ البيانات.");
+          } catch (err) {
+            console.error(err);
+            showToast("تعذر تحديث حالة الطلب.");
+          }
+        });
+
+        card.querySelector(".btn-save-note").addEventListener("click", async () => {
+          try {
+            await updateDoc(doc(db, "orders", orderId), {
+              gemsCode: gemsInput.value.trim(),
+              adminComment: commentInput.value.trim(),
+              updatedAt: serverTimestamp()
+            });
+            showToast("تم حفظ كود الجواهر والتعليق للزبون.");
+          } catch (err) {
+            console.error(err);
+            showToast("تعذر حفظ الكود أو التعليق.");
+          }
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function setAuthMessage(msg) {
-      const el = document.getElementById("authMsg");
-      if (el) el.textContent = msg;
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
     }
 
-    async function signInWithGoogle() {
-      if (!auth) {
-        setAuthMessage("خدمة المصادقة غير مهيأة.");
-        return;
-      }
-      const btn = document.getElementById("btnGoogleSignIn");
-      btn.disabled = true;
-      setAuthMessage("جاري فتح نافذة تسجيل الدخول بحساب قوقل...");
-      try {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        const res = await auth.signInWithPopup(provider);
-        const email = res && res.user && res.user.email ? res.user.email.toLowerCase() : "";
-        if (email) {
-          currentUser = email;
-          safeSetStorage("ezo_verified_email_v1", currentUser);
-          enterCustomerApp();
-        }
-      } catch (err) {
-        setAuthMessage("تعذر الدخول بحساب قوقل: " + err.message);
-      } finally {
-        btn.disabled = false;
-      }
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add("hidden"), 3600);
     }
 
-    document.getElementById("sendOtpForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!window.emailjs) {
-        setAuthMessage("تعذر تحميل خدمة إرسال البريد EmailJS.");
-        return;
-      }
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      if (!email) return;
-
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      const btn = document.getElementById("btnSendOtp");
-
-      btn.disabled = true;
-      btn.textContent = "جاري إرسال الرمز...";
-      setAuthMessage("جاري إرسال رمز التحقق إلى بريدك الإلكتروني...");
-
-      try {
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-          to_email: email,
-          email: email,
-          user_email: email,
-          otp_code: code,
-          code: code,
-          otp: code,
-          passcode: code,
-          verification_code: code
-        });
-
-        pendingOtpCode = code;
-        pendingOtpEmail = email;
-        otpExpiresAt = Date.now() + 10 * 60 * 1000;
-
-        document.getElementById("otpVerifyBox").classList.remove("hidden");
-        document.getElementById("otpInput").value = "";
-        document.getElementById("otpInput").focus();
-        setAuthMessage("تم إرسال رمز التحقق إلى (" + email + "). تحقق من صندوق الوارد أو الرسائل غير المرغوب فيها (Spam).");
-      } catch (err) {
-        setAuthMessage("تعذر إرسال الرمز: " + (err && (err.text || err.message) ? (err.text || err.message) : "تحقق من إعدادات EmailJS"));
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "إرسال رمز التحقق إلى البريد";
-      }
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(btn.dataset.game);
+      });
     });
 
-    function verifyOtpCode() {
-      const entered = document.getElementById("otpInput").value.trim();
-      if (!pendingOtpCode || !pendingOtpEmail) {
-        setAuthMessage("يرجى إرسال رمز التحقق أولاً.");
-        return;
-      }
-      if (Date.now() > otpExpiresAt) {
-        pendingOtpCode = "";
-        setAuthMessage("انتهت صلاحية الرمز. أعد إرسال رمز جديد.");
-        return;
-      }
-      if (entered !== pendingOtpCode) {
-        setAuthMessage("رمز التحقق غير صحيح. تأكد من الرمز المرسل إلى بريدك.");
-        return;
-      }
-
-      currentUser = pendingOtpEmail;
-      pendingOtpCode = "";
-      safeSetStorage("ezo_verified_email_v1", currentUser);
-      setAuthMessage("تم التحقق بنجاح! جاري فتح المتجر...");
-      enterCustomerApp();
-    }
-
-    async function fetchOrdersFromFirestore() {
-      if (!db) throw new Error("Firestore غير مهيأ");
-      const snap = await db.collection("orders").orderBy("createdAt", "desc").get();
-      orders = snap.docs.map((doc) => ({ docId: doc.id, ...doc.data() }));
-      return orders;
-    }
-
-    async function fetchCustomProductsFromFirestore() {
-      if (!db) return [];
-      const snap = await db.collection("products").orderBy("createdAt", "desc").get();
-      customDbProducts = snap.docs.map((doc) => {
-        const d = doc.data();
-        return {
-          docId: doc.id,
-          id: "db_" + doc.id,
-          cat: d.cat || "خدمات",
-          cls: "db",
-          tag: "NEW",
-          name: d.name,
-          price: Number(d.price) || 0,
-          isCustom: true
-        };
-      });
-      allItems = [...customDbProducts, ...BASE_ITEMS];
-      return customDbProducts;
-    }
-
-    function initRoute() {
-      try {
-        const gateStatus = document.getElementById("gateDbStatus");
-        if (gateStatus) gateStatus.textContent = dbReadyMessage;
-
-        document.getElementById("adminGateScreen")?.classList.add("hidden");
-        document.getElementById("adminDashboardScreen")?.classList.add("hidden");
-        document.getElementById("customerGateScreen")?.classList.add("hidden");
-        document.getElementById("customerAppScreen")?.classList.add("hidden");
-
-        if (checkAdminRoute()) {
-          if (admUnlocked) {
-            document.getElementById("adminDashboardScreen")?.classList.remove("hidden");
-            refreshAdminData();
-          } else {
-            document.getElementById("adminGateScreen")?.classList.remove("hidden");
-          }
-        } else {
-          if (currentUser) {
-            enterCustomerApp();
-          } else {
-            document.getElementById("customerGateScreen")?.classList.remove("hidden");
-          }
-        }
-      } catch (err) {
-        if (checkAdminRoute()) {
-          document.getElementById("adminGateScreen")?.classList.remove("hidden");
-        } else {
-          document.getElementById("customerGateScreen")?.classList.remove("hidden");
-        }
-      }
-    }
-
-    function verifyAdminPass() {
-      const now = Date.now();
-      if (now < lockUntil) {
-        const sec = Math.ceil((lockUntil - now) / 1000);
-        alert("تم إيقاف المحاولات مؤقتاً. انتظر " + sec + " ثانية.");
-        return;
-      }
-      const entered = document.getElementById("admPassInput").value;
-      if (entered !== ADMIN_PASS) {
-        failedAttempts++;
-        document.getElementById("admPassInput").value = "";
-        if (failedAttempts >= 3) {
-          lockUntil = Date.now() + 30000;
-          failedAttempts = 0;
-          alert("كلمة السر غير صحيحة 3 مرات. تم القفل لـ 30 ثانية.");
-        } else {
-          alert("كلمة السر غير صحيحة.");
-        }
-        return;
-      }
-      failedAttempts = 0;
-      document.getElementById("admPassInput").value = "";
-      admUnlocked = true;
-      initRoute();
-    }
-
-    function lockAdmin() {
-      admUnlocked = false;
-      initRoute();
-    }
-
-    async function logoutUser() {
-      try {
-        if (auth) await auth.signOut();
-      } catch (e) {}
-      currentUser = "";
-      pendingOtpCode = "";
-      safeRemoveStorage("ezo_verified_email_v1");
-      document.getElementById("otpVerifyBox")?.classList.add("hidden");
-      setAuthMessage("");
-      initRoute();
-    }
-
-    async function enterCustomerApp() {
-      document.getElementById("customerGateScreen").classList.add("hidden");
-      document.getElementById("customerAppScreen").classList.remove("hidden");
-      document.getElementById("activeUserLabel").textContent = currentUser;
-      saveCart();
-      drawCats();
-      drawProds();
-      try {
-        await fetchCustomProductsFromFirestore();
-        drawCats();
-        drawProds();
-      } catch (e) {}
-      drawCustomerOrders();
-    }
-
-    function saveCart() {
-      safeSetStorage("ezo_cart_v5", JSON.stringify(cart));
-      document.getElementById("cartCnt").textContent = cart.reduce((s, x) => s + x.qty, 0);
-    }
-
-    function copyAcc() {
-      navigator.clipboard?.writeText(ACC).catch(() => {});
-      alert("تم نسخ رقم الحساب: " + ACC);
-    }
-
-    function showTab(t) {
-      ["store", "cart", "acc"].forEach((k) => {
-        document.getElementById("sec-" + k).classList.toggle("hidden", k !== t);
-        document.getElementById("tab-" + k).classList.toggle("active", k === t);
-      });
-      if (t === "cart") drawCart();
-      if (t === "acc") drawCustomerOrders();
-    }
-
-    function drawCats() {
-      const extraCats = customDbProducts
-        .map((p) => p.cat)
-        .filter((c, i, arr) => c && !CATS.some((x) => x.k === c) && arr.indexOf(c) === i);
-
-      const allCats = [
-        ...CATS,
-        ...extraCats.map((c) => ({ k: c, n: c, cls: "db", tag: "NEW" }))
-      ];
-
-      document.getElementById("catBox").innerHTML = allCats
-        .map(
-          (c) =>
-            `<button class="btn ${curCat === c.k ? "active" : ""}" onclick="setCat('${escapeHtml(c.k)}')">${c.tag ? `<span class="logo ${c.cls}">${escapeHtml(c.tag)}</span>` : ""}${escapeHtml(c.n)}</button>`
-        )
-        .join("");
-    }
-
-    function setCat(k) {
-      curCat = k;
-      drawCats();
-      drawProds();
-    }
-
-    function drawProds() {
-      const list = curCat === "all" ? allItems : allItems.filter((x) => x.cat === curCat);
-      document.getElementById("prodBox").innerHTML = list
-        .map(
-          (p) => `
-        <div class="item">
-          <div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:6px;"><span class="logo ${p.cls}">${escapeHtml(p.tag)}</span>${escapeHtml(p.cat)}</div>
-            <div style="font-weight:700;">${escapeHtml(p.name)}</div>
-          </div>
-          <div>
-            <div class="price" style="margin-bottom:6px;">${fmt(p.price)}</div>
-            <button class="btn btn-crimson" style="width:100%;" onclick="addItem('${escapeHtml(p.id)}')">أضف للسلة</button>
-          </div>
-        </div>
-      `
-        )
-        .join("");
-    }
-
-    function addItem(id) {
-      const p = allItems.find((x) => x.id === id);
-      if (!p) return;
-      const found = cart.find((x) => x.id === id);
-      if (found) found.qty++;
-      else cart.push({ id: p.id, cat: p.cat, name: p.name, price: p.price, qty: 1 });
-      saveCart();
-      alert("تمت إضافة " + p.name + " للسلة");
-    }
-
-    function updQty(id, d) {
-      const found = cart.find((x) => x.id === id);
-      if (!found) return;
-      found.qty += d;
-      if (found.qty <= 0) cart = cart.filter((x) => x.id !== id);
-      saveCart();
-      drawCart();
-    }
-
-    function drawCart() {
-      const box = document.getElementById("cartBox");
-      if (!cart.length) {
-        box.innerHTML = `<p style="color:var(--muted);">السلة فارغة.</p>`;
-        document.getElementById("cartSum").textContent = "الإجمالي: 0";
-        return;
-      }
-      const sum = cart.reduce((a, b) => a + b.price * b.qty, 0);
-      document.getElementById("cartSum").textContent = "الإجمالي: " + fmt(sum);
-      box.innerHTML = cart
-        .map(
-          (x) => `
-        <div class="order-card row">
-          <div>
-            <strong>${escapeHtml(x.name)}</strong> <small style="color:var(--muted);">(${escapeHtml(x.cat)})</small>
-            <div class="price">${fmt(x.price * x.qty)}</div>
-          </div>
-          <div>
-            <button class="btn" onclick="updQty('${escapeHtml(x.id)}', -1)">-</button>
-            <strong style="margin:0 6px;">${x.qty}</strong>
-            <button class="btn" onclick="updQty('${escapeHtml(x.id)}', 1)">+</button>
-          </div>
-        </div>
-      `
-        )
-        .join("");
-    }
-
-    document.getElementById("cImg").addEventListener("change", (e) => {
-      const f = e.target.files[0];
-      const img = document.getElementById("cPreview");
-      if (!f) {
-        receiptImg = "";
-        img.style.display = "none";
-        return;
-      }
-      const r = new FileReader();
-      r.onload = (ev) => {
-        receiptImg = ev.target.result;
-        img.src = receiptImg;
-        img.style.display = "block";
-      };
-      r.readAsDataURL(f);
-    });
-
-    document.getElementById("orderForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!cart.length) {
-        alert("أضف منتجاً للسلة أولاً");
-        showTab("store");
-        return;
-      }
-
-      const btn = document.getElementById("btnSubmitOrder");
-      const target = document.getElementById("cTarget").value.trim();
-      const note = document.getElementById("cNote").value.trim();
-      const sum = cart.reduce((a, b) => a + b.price * b.qty, 0);
-      const orderCode = "ORD" + Math.floor(10000 + Math.random() * 90000);
-
-      const ord = {
-        orderCode,
-        user: currentUser,
-        target,
-        note,
-        items: cart.map((i) => ({ name: i.name, qty: i.qty, price: i.price })),
-        sum,
-        img: receiptImg || "",
-        status: receiptImg ? "تم إرسال الإشعار - قيد المراجعة" : "بانتظار تأكيد التحويل",
-        time: new Date().toLocaleString("ar-SD"),
-        createdAt: Date.now()
-      };
-
-      btn.disabled = true;
-      btn.textContent = "جاري الإرسال...";
-
-      try {
-        if (!db) throw new Error("قاعدة البيانات غير متاحة");
-        await db.collection("orders").add(ord);
-
-        cart = [];
-        receiptImg = "";
-        document.getElementById("orderForm").reset();
-        document.getElementById("cPreview").style.display = "none";
-        saveCart();
-        drawCart();
-
-        alert("تم تسجيل طلبك في قاعدة البيانات برقم: " + orderCode);
-        showTab("acc");
-        await drawCustomerOrders();
-      } catch (err) {
-        alert("تعذر إرسال الطلب إلى قاعدة البيانات، تأكد من إعدادات Firestore.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "إرسال الطلب إلى قاعدة البيانات";
-      }
-    });
-
-    async function drawCustomerOrders() {
-      const box = document.getElementById("custOrdersBox");
-      box.innerHTML = `<p style="color:var(--muted);">جاري تحميل طلباتك...</p>`;
-      try {
-        await fetchOrdersFromFirestore();
-        const mine = orders.filter((o) => o.user === currentUser);
-        box.innerHTML = mine.length
-          ? mine
-              .map(
-                (o) => `
-          <div class="order-card">
-            <div class="row"><strong>#${escapeHtml(o.orderCode || o.docId)}</strong><span class="price">${escapeHtml(o.status)}</span></div>
-            <div style="font-size:13px; color:var(--muted);">الحساب/ID: ${escapeHtml(o.target)} | ${escapeHtml(o.time)}</div>
-            <div style="margin:6px 0;">${(o.items || []).map((i) => `${escapeHtml(i.name)} × ${i.qty}`).join(" ، ")}</div>
-            <strong>الإجمالي: ${fmt(o.sum)}</strong>
-          </div>
-        `
-              )
-              .join("")
-          : `<p style="color:var(--muted);">لا توجد طلبات مسجلة لحسابك حتى الآن.</p>`;
-      } catch (err) {
-        box.innerHTML = `<p style="color:#fca5a5;">تعذر تحميل الطلبات من قاعدة البيانات.</p>`;
-      }
-    }
-
-    async function setOrdStatus(docId, st) {
-      if (!admUnlocked || !db) return;
-      try {
-        await db.collection("orders").doc(docId).update({ status: st });
-        await refreshAdminData();
-      } catch (err) {
-        alert("تعذر تحديث حالة الطلب.");
-      }
-    }
-
-    async function addCustomProduct() {
-      if (!admUnlocked || !db) return;
-      const cat = document.getElementById("newProdCat").value.trim() || "خدمات";
-      const name = document.getElementById("newProdName").value.trim();
-      const price = Number(document.getElementById("newProdPrice").value);
-      const msgEl = document.getElementById("adminProdMsg");
-
-      if (!name || !price) {
-        msgEl.textContent = "يرجى إدخال اسم المنتج والسعر بشكل صحيح.";
-        return;
-      }
-
-      try {
-        await db.collection("products").add({
-          cat,
-          name,
-          price,
-          createdAt: Date.now()
-        });
-        document.getElementById("newProdCat").value = "";
-        document.getElementById("newProdName").value = "";
-        document.getElementById("newProdPrice").value = "";
-        msgEl.textContent = "تم حفظ المنتج في قاعدة البيانات بنجاح.";
-        await refreshAdminData();
-      } catch (err) {
-        msgEl.textContent = "تعذر إضافة المنتج، تحقق من Firestore.";
-      }
-    }
-
-    async function deleteCustomProduct(docId) {
-      if (!admUnlocked || !db) return;
-      try {
-        await db.collection("products").doc(docId).delete();
-        await refreshAdminData();
-      } catch (err) {
-        alert("تعذر حذف المنتج.");
-      }
-    }
-
-    async function refreshAdminData() {
-      if (!admUnlocked) return;
-      const banner = document.getElementById("admNotifyBanner");
-      const ordersBox = document.getElementById("admOrdersBox");
-      const prodsBox = document.getElementById("admCustomProdsBox");
-
-      ordersBox.innerHTML = `<p style="color:var(--muted);">جاري تحميل الطلبات...</p>`;
-      prodsBox.innerHTML = `<p style="color:var(--muted);">جاري تحميل المنتجات...</p>`;
-
-      try {
-        await Promise.all([fetchOrdersFromFirestore(), fetchCustomProductsFromFirestore()]);
-
-        const pending = orders.filter((o) => o.status !== "تم الشحن").length;
-        banner.textContent = pending
-          ? "تنبيه: لديك " + pending + " طلب بانتظار المراجعة أو الشحن."
-          : "جميع الطلبات المسجلة تم شحنها وإتمام معاملتها.";
-
-        ordersBox.innerHTML = orders.length
-          ? orders
-              .map(
-                (o) => `
-          <div class="order-card">
-            <div class="row"><strong>#${escapeHtml(o.orderCode || o.docId)} - ${escapeHtml(o.user)}</strong><span class="price">${escapeHtml(o.status)}</span></div>
-            <div style="font-size:13px; color:var(--muted);">ID: ${escapeHtml(o.target)} | ${escapeHtml(o.time)}</div>
-            <div style="margin:6px 0;">${(o.items || []).map((i) => `${escapeHtml(i.name)} × ${i.qty} (${fmt(i.price * i.qty)})`).join(" | ")}</div>
-            <div style="margin-bottom:8px;"><strong>الإجمالي: ${fmt(o.sum)}</strong> ${o.note ? `| ملاحظة: ${escapeHtml(o.note)}` : ""}</div>
-            ${o.img ? `<img src="${o.img}" style="max-width:160px; border-radius:8px; display:block; margin-bottom:8px;" />` : ""}
-            <div class="row" style="justify-content:flex-start;">
-              <button class="btn-amber" onclick="setOrdStatus('${escapeHtml(o.docId)}', 'تم تأكيد التحويل')">تأكيد التحويل</button>
-              <button class="btn btn-crimson" onclick="setOrdStatus('${escapeHtml(o.docId)}', 'تم الشحن')">إتمام المعاملة والشحن</button>
-            </div>
-          </div>
-        `
-              )
-              .join("")
-          : `<p style="color:var(--muted);">لا توجد طلبات في قاعدة البيانات حتى الآن.</p>`;
-
-        prodsBox.innerHTML = customDbProducts.length
-          ? customDbProducts
-              .map(
-                (p) => `
-          <div class="order-card row">
-            <div>
-              <strong>${escapeHtml(p.name)}</strong> <small style="color:var(--muted);">(${escapeHtml(p.cat)})</small>
-              <div class="price">${fmt(p.price)}</div>
-            </div>
-            <button class="btn-danger" onclick="deleteCustomProduct('${escapeHtml(p.docId)}')">حذف</button>
-          </div>
-        `
-              )
-              .join("")
-          : `<p style="color:var(--muted);">لا توجد منتجات إضافية في قاعدة البيانات (الباقات الأساسية مفعلة تلقائياً).</p>`;
-      } catch (err) {
-        banner.textContent = "تعذر الاتصال بقاعدة البيانات Firestore.";
-        ordersBox.innerHTML = `<p style="color:#fca5a5;">تأكد من إنشاء Firestore Database في مشروع ezo-stor في وضع Test mode.</p>`;
-      }
-    }
-
-    if (auth) {
-      auth.onAuthStateChanged((user) => {
-        if (user && user.email) {
-          currentUser = user.email.toLowerCase();
-          safeSetStorage("ezo_verified_email_v1", currentUser);
-          initRoute();
-        }
-      });
-    }
-
-    window.addEventListener("hashchange", initRoute);
-    window.addEventListener("DOMContentLoaded", initRoute);
-    initRoute();
+    window.addEventListener("hashchange", checkAdminRoute);
+    renderProducts("ALL");
+    loadInitialSession();
+    checkAdminRoute();
+    startOrdersListener();
   </script>
-</body>
-</html>
+
+  <style>
+    :root {
+      --bg-dark: #14050b;
+      --crimson: #8b002b;
+      --pink: #ff2e79;
+      --pink-soft: #ff7eb3;
+      --green-ok: #16a34a;
+      --card-bg: rgba(36, 7, 19, 0.9);
+      --text: #fff5f8;
+      --muted: #e5b8c8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #3b0519 0%, var(--bg-dark) 70%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .marquee-bar {
+      background: linear-gradient(90deg, var(--crimson), var(--pink), var(--crimson));
+      color: #fff;
+      padding: 8px 0;
+      font-weight: 700;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 16s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 2rem;
+      background: linear-gradient(135deg, #fff, var(--pink-soft), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 25px rgba(255, 46, 121, 0.25);
+    }
+
+    .card-3d {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 126, 179, 0.28);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transform: translateY(0);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-3d:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 36px rgba(255, 46, 121, 0.22);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 16px 0 28px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 126, 179, 0.25);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--crimson), var(--pink));
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255, 46, 121, 0.2);
+      color: var(--pink-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffd1e3;
+      margin: 8px 0 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    input, select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 126, 179, 0.3);
+      background: rgba(12, 3, 8, 0.85);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--crimson), var(--pink));
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-secondary {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .btn-approve {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--green-ok);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-save-note {
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 126, 179, 0.4);
+      border-radius: 10px;
+      background: rgba(255, 46, 121, 0.18);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+    }
+
+    .status-approved {
+      background: rgba(22, 163, 74, 0.25);
+      color: #86efac;
+      border: 1px solid #22c55e;
+    }
+
+    .approved-border {
+      border-color: #22c55e !important;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4), 0 12px 26px rgba(22, 163, 74, 0.18);
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .order-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 10px;
+    }
+
+    .code-box, .comment-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.9rem;
+    }
+
+    .bank-box {
+      background: rgba(255, 46, 121, 0.12);
+      border: 1px dashed var(--pink-soft);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .hidden { display: none !important; }
+    .sub-step { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f0711;
+      border: 1px solid var(--pink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      z-index: 9999;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      (صلوا على النبي) — أهلاً بكم في EZO Story لشحن الألعاب والاشتراكات الرقمية الفورية — Free Fire • PUBG • TikTok • Netflix • Shahid — (صلوا على النبي)
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div>
+        <h1 class="brand-title">EZO Story</h1>
+        <div class="muted">متجر الخدمات الرقمية — ثيم Crimson / Pink 3D</div>
+      </div>
+      <div id="user-status-box"></div>
+    </header>
+
+    <!-- تسجيل الدخول مرة واحدة بالكود ثم كلمة السر وحفظها في المتصفح -->
+    <section class="grid-2">
+      <div class="card-3d">
+        <h2>تسجيل الدخول السريع (بكلمة السر)</h2>
+        <p class="muted">بعد تفعيل حسابك بالكود مرة واحدة، يمكنك الدخول مباشرة وحفظ بياناتك في المتصفح.</p>
+        <form id="login-form" autocomplete="on">
+          <label>
+            البريد الإلكتروني أو اسم المستخدم
+            <input type="text" id="login-identifier" name="username" autocomplete="username" required placeholder="example@mail.com أو اسم المستخدم" />
+          </label>
+          <label>
+            كلمة المرور
+            <input type="password" id="login-password" name="current-password" autocomplete="current-password" required placeholder="أدخل كلمة المرور" />
+          </label>
+          <button type="submit" class="btn-primary">دخول وحفظ في المتصفح</button>
+        </form>
+      </div>
+
+      <div class="card-3d">
+        <h2>تفعيل حساب جديد بالكود (مرة واحدة)</h2>
+        <p class="muted">يصلك رمز التحقق عبر البريد ثم تعيّن كلمة سر وتستغني عن الكود في المرات القادمة.</p>
+        <label>
+          البريد الإلكتروني
+          <input type="email" id="reg-email" name="email" autocomplete="email" placeholder="name@example.com" />
+        </label>
+        <button type="button" class="btn-secondary" id="send-otp-btn">إرسال رمز التحقق ({{otp_code}})</button>
+
+        <div id="otp-verify-step" class="sub-step hidden">
+          <label>
+            أدخل رمز التحقق المرسل لبريدك
+            <input type="text" id="reg-otp-input" inputmode="numeric" maxlength="6" placeholder="123456" />
+          </label>
+          <button type="button" class="btn-secondary" id="verify-otp-btn">تأكيد الرمز</button>
+        </div>
+
+        <div id="create-password-step" class="sub-step hidden">
+          <label>
+            اسم المستخدم
+            <input type="text" id="reg-username" autocomplete="username" placeholder="اختر اسم مستخدم" />
+          </label>
+          <label>
+            إنشاء كلمة مرور
+            <input type="password" id="reg-password" autocomplete="new-password" placeholder="كلمة مرور لحفظها في المتصفح" />
+          </label>
+          <button type="button" class="btn-primary" id="save-account-btn">حفظ الحساب وكلمة السر</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- أقسام المتجر -->
+    <section>
+      <h2>أقسام وباقات المتجر</h2>
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" data-game="ALL">الكل</button>
+        <button type="button" class="filter-btn" data-game="Free Fire">Free Fire</button>
+        <button type="button" class="filter-btn" data-game="PUBG">PUBG</button>
+        <button type="button" class="filter-btn" data-game="TikTok">TikTok</button>
+        <button type="button" class="filter-btn" data-game="Netflix">Netflix</button>
+        <button type="button" class="filter-btn" data-game="Shahid">Shahid</button>
+      </div>
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+
+    <!-- نموذج الطلب ومتابعة حالة الطلبات -->
+    <section id="order-section" class="grid-2">
+      <div class="card-3d">
+        <h2>إرسال طلب شحن / اشتراك</h2>
+        <div class="bank-box">
+          <strong>بيانات التحويل البنكي:</strong><br />
+          رقم الحساب: <strong>9062581</strong><br />
  
