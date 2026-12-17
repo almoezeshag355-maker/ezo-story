@@ -17,7 +17,6 @@
     const EMAILJS_PUBLIC_KEY = "KF_Vi5Ah2FU3CYagn";
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
-    // ضع رابط صورة/GIF هنا إذا أردت استبدال الرسم الافتراضي للطفل بيد البلايستيشن
     const WELCOME_KID_IMAGE_URL = "";
 
     const firebaseConfig = {
@@ -115,6 +114,19 @@
       localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(map));
     }
 
+    function syncGateAndStoreVisibility() {
+      const authGate = document.getElementById("auth-gate-section");
+      const storeContent = document.getElementById("store-inside-section");
+
+      if (currentUser) {
+        authGate.classList.add("hidden");
+        storeContent.classList.remove("hidden");
+      } else {
+        authGate.classList.remove("hidden");
+        storeContent.classList.add("hidden");
+      }
+    }
+
     function setActiveSession(userObj, triggerWelcome = false) {
       currentUser = userObj;
       if (userObj) {
@@ -123,9 +135,12 @@
         localStorage.removeItem(STORAGE_SESSION_KEY);
       }
       renderAuthBanner();
-      renderCustomerOrders();
-      if (userObj && triggerWelcome) {
-        playLoginWelcomeAnimation();
+      syncGateAndStoreVisibility();
+      if (userObj) {
+        renderCustomerOrders();
+        if (triggerWelcome) {
+          playLoginWelcomeAnimation();
+        }
       }
     }
 
@@ -139,6 +154,7 @@
         currentUser = null;
       }
       renderAuthBanner();
+      syncGateAndStoreVisibility();
     }
 
     function renderAuthBanner() {
@@ -334,7 +350,7 @@
       const myEmail = currentUser?.email?.toLowerCase() || "";
       const mine = myEmail
         ? orders.filter(o => (o.customerEmail || "").toLowerCase() === myEmail)
-        : orders.slice(0, 5);
+        : [];
 
       if (!mine.length) {
         container.innerHTML = "";
@@ -736,7 +752,6 @@
     .hidden { display: none !important; }
     .sub-step { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 
-    /* حركة الاستقبال بعد كل تسجيل دخول: طفل يلعب بيد بلايستيشن ثم يصغّر ويختفي */
     .welcome-overlay {
       position: fixed;
       inset: 0;
@@ -827,7 +842,8 @@
       <div id="user-status-box"></div>
     </header>
 
-    <section class="grid-2">
+    <!-- بوابة الدخول فقط قبل فتح المتجر -->
+    <section id="auth-gate-section" class="grid-2">
       <div class="card-3d">
         <form id="login-form" autocomplete="on">
           <label>
@@ -871,69 +887,37 @@
       </div>
     </section>
 
-    <section>
-      <div class="filter-row">
-        <button type="button" class="filter-btn active" data-game="ALL">الكل</button>
-        <button type="button" class="filter-btn" data-game="Free Fire">Free Fire</button>
-        <button type="button" class="filter-btn" data-game="PUBG">PUBG</button>
-        <button type="button" class="filter-btn" data-game="TikTok">TikTok</button>
-        <button type="button" class="filter-btn" data-game="Netflix">Netflix</button>
-        <button type="button" class="filter-btn" data-game="Shahid">Shahid</button>
-      </div>
-      <div id="products-grid" class="products-grid"></div>
-    </section>
-
-    <section id="order-section" class="grid-2">
-      <div class="card-3d">
-        <div class="bank-box">
-          9062581 — Almoez Ahmed Abdullah Ishaq
+    <!-- المتجر من جوة: يظهر بعد تسجيل الدخول وحركة الطفل -->
+    <div id="store-inside-section" class="hidden">
+      <section>
+        <div class="filter-row">
+          <button type="button" class="filter-btn active" data-game="ALL">الكل</button>
+          <button type="button" class="filter-btn" data-game="Free Fire">Free Fire</button>
+          <button type="button" class="filter-btn" data-game="PUBG">PUBG</button>
+          <button type="button" class="filter-btn" data-game="TikTok">TikTok</button>
+          <button type="button" class="filter-btn" data-game="Netflix">Netflix</button>
+          <button type="button" class="filter-btn" data-game="Shahid">Shahid</button>
         </div>
-        <form id="order-form">
-          <label>
-            الباقة
-            <input type="text" id="order-service" required />
-          </label>
-          <label>
-            رقم الحساب / ID
-            <input type="text" id="order-player-id" required />
-          </label>
-          <label>
-            اسم المحول
-            <input type="text" id="order-sender-name" required />
-          </label>
-          <label>
-            مرجع التحويل
-            <input type="text" id="order-transfer-ref" />
-          </label>
-          <label>
-            البريد الإلكتروني
-            <input type="email" id="order-email" />
-          </label>
-          <button type="submit" class="btn-primary">إرسال الطلب</button>
-        </form>
-      </div>
+        <div id="products-grid" class="products-grid"></div>
+      </section>
 
-      <div class="card-3d">
-        <div id="customer-orders-list"></div>
-      </div>
-    </section>
-
-    <section id="admin-vault-section" class="card-3d hidden">
-      <div id="admin-auth-box">
-        <label>
-          كلمة المرور
-          <input type="password" id="admin-pass-input" />
-        </label>
-        <button type="button" class="btn-primary" id="admin-unlock-btn">دخول</button>
-      </div>
-
-      <div id="admin-orders-panel" class="hidden">
-        <div id="admin-orders-list"></div>
-      </div>
-    </section>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-</body>
-</html>
+      <section id="order-section" class="grid-2">
+        <div class="card-3d">
+          <div class="bank-box">
+            9062581 — Almoez Ahmed Abdullah Ishaq
+          </div>
+          <form id="order-form">
+            <label>
+              الباقة
+              <input type="text" id="order-service" required />
+            </label>
+            <label>
+              رقم الحساب / ID
+              <input type="text" id="order-player-id" required />
+            </label>
+            <label>
+              اسم المحول
+              <input type="text" id="order-sender-name" required />
+            </label>
+            <label>
  
