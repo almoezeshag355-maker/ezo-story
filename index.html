@@ -85,13 +85,6 @@
       margin: 22px auto;
     }
 
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
     .btn {
       background: linear-gradient(180deg, #4d1536 0%, var(--surface-2) 100%);
       color: var(--text);
@@ -133,7 +126,7 @@
       background: #ffffff;
       color: #1f2937;
       border: none;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 10px;
       font-weight: 800;
       cursor: pointer;
@@ -141,11 +134,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       box-shadow: 0 4px 0 #cbd5e1, 0 6px 14px rgba(0, 0, 0, 0.25);
     }
 
-    .btn-google:active {
+    .btn-google:active:not(:disabled) {
       transform: translateY(3px);
       box-shadow: 0 1px 0 #cbd5e1;
     }
@@ -205,6 +198,13 @@
     button:disabled {
       opacity: 0.65;
       cursor: not-allowed;
+    }
+
+    .divider {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 12px 0;
     }
 
     .row {
@@ -316,11 +316,18 @@
     }
 
     .status-msg {
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 0.86rem;
       font-weight: 700;
       color: var(--accent-soft);
       text-align: center;
+      line-height: 1.5;
+    }
+
+    .otp-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
     .hidden {
@@ -328,12 +335,20 @@
     }
   </style>
 
-  <!-- Firebase Firestore (Compat) -->
+  <!-- Firebase Auth & Firestore (Compat) + EmailJS -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
+    const EMAILJS_PUBLIC_KEY = "KF_Vi5Ah2FU3CYagn";
+    const EMAILJS_SERVICE_ID = "service_qjdw82r";
+    const EMAILJS_TEMPLATE_ID = "template_44zzryj";
+
+    let auth = null;
     let db = null;
-    let dbReadyMessage = "جاري فحص قاعدة البيانات...";
+    let dbReadyMessage = "جاري فحص الاتصال بقاعدة البيانات...";
+
     try {
       const firebaseConfig = {
         apiKey: "AIzaSyCshFmh8qFPB3_FGvNdIlyLur7OCn2uEjw",
@@ -346,18 +361,25 @@
       if (!firebase.apps.length) {
         firebase.initializeApp(firebaseConfig);
       }
+      auth = firebase.auth();
       db = firebase.firestore();
       dbReadyMessage = "تم تهيئة قاعدة البيانات (ezo-stor) بنجاح.";
     } catch (e) {
-      dbReadyMessage = "تنبيه قاعدة البيانات: " + e.message;
+      dbReadyMessage = "تنبيه التهيئة: " + e.message;
     }
+
+    try {
+      if (window.emailjs) {
+        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      }
+    } catch (e) {}
   </script>
 </head>
 <body>
 
   <div class="marquee-wrap">
     <div class="marquee-inner">
-      مرحبا بكم في متجر EZO Story .. تم إضافة عملات تيك توك و اشتراكات شاهد و نتفلكس و شدات بوبجي وجواهر فري فاير - الطلبات متصلة بقاعدة البيانات مباشرة!
+      مرحبا بكم في متجر EZO Story .. تم إضافة عملات تيك توك و اشتراكات شاهد و نتفلكس و شدات بوبجي وجواهر فري فاير (صلوا على النبي)
     </div>
   </div>
 
@@ -420,36 +442,39 @@
     </div>
   </div>
 
-  <!-- 3) بوابة دخول الزبائن -->
+  <!-- 3) بوابة دخول الزبائن بحساب قوقل أو كود التحقق عبر البريد -->
   <div id="customerGateScreen" class="container">
     <div class="card auth-box">
       <div style="text-align:center; margin-bottom:14px;">
         <h1 style="color:var(--accent-soft); font-size:1.7rem;">EZO Story</h1>
-        <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">سجّل دخولك وأنشئ كلمة سر للوصول إلى المتجر</p>
+        <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">سجّل دخولك بحساب قوقل أو برمز التحقق المرسل لبريدك</p>
       </div>
 
-      <button type="button" class="btn-google" onclick="quickGoogleFill()">
+      <button type="button" class="btn-google" id="btnGoogleSignIn" onclick="signInWithGoogle()">
         <span>G</span>
-        <span>متابعة بحساب قوقل وتعبئة البريد تلقائياً</span>
+        <span>تسجيل الدخول بحساب قوقل</span>
       </button>
 
-      <div class="auth-tabs">
-        <button type="button" class="btn active" id="modeSignup" onclick="setAuthMode('signup')">إنشاء حساب + كلمة سر</button>
-        <button type="button" class="btn" id="modeLogin" onclick="setAuthMode('login')">تسجيل دخول</button>
+      <div class="divider">— أو إرسال كود التحقق إلى البريد الإلكتروني —</div>
+
+      <form id="sendOtpForm">
+        <div class="field">
+          <label>البريد الإلكتروني *</label>
+          <input type="email" id="authEmail" required placeholder="example@gmail.com" />
+        </div>
+        <button type="submit" class="btn-green" id="btnSendOtp">إرسال رمز التحقق إلى البريد</button>
+      </form>
+
+      <div id="otpVerifyBox" class="otp-box hidden">
+        <div class="field">
+          <label>أدخل رمز التحقق المرسل إلى بريدك *</label>
+          <input type="text" id="otpInput" maxlength="6" placeholder="مثال: 482910" inputmode="numeric" />
+        </div>
+        <button type="button" class="btn btn-crimson" style="width:100%; padding:11px;" onclick="verifyOtpCode()">تأكيد الرمز ودخول المتجر</button>
       </div>
 
-      <form id="authForm">
-        <div class="field">
-          <label>حساب قوقل / البريد الإلكتروني أو اسم المستخدم *</label>
-          <input type="text" id="authEmail" required placeholder="example@gmail.com" />
-        </div>
-        <div class="field">
-          <label id="passLabel">إنشاء كلمة سر *</label>
-          <input type="password" id="authPass" required placeholder="أدخل كلمة سر قوية" minlength="4" />
-        </div>
-        <button type="submit" class="btn-green" id="authSubmitBtn">إنشاء كلمة السر ودخول المتجر</button>
-      </form>
-      <div id="gateDbStatus" class="status-msg"></div>
+      <div id="authMsg" class="status-msg"></div>
+      <div id="gateDbStatus" class="status-msg" style="color:var(--muted); font-size:0.78rem;"></div>
     </div>
   </div>
 
@@ -595,9 +620,10 @@
       }
     }
 
-    let authMode = "signup";
-    let users = parseSafeJson(safeGetStorage("ezo_users_v5", "[]"), []);
-    let currentUser = safeGetStorage("ezo_active_user_v5", "");
+    let currentUser = safeGetStorage("ezo_verified_email_v1", "");
+    let pendingOtpCode = "";
+    let pendingOtpEmail = "";
+    let otpExpiresAt = 0;
     let curCat = "all";
     let cart = parseSafeJson(safeGetStorage("ezo_cart_v5", "[]"), []);
     let allItems = [...BASE_ITEMS];
@@ -618,6 +644,101 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function setAuthMessage(msg) {
+      const el = document.getElementById("authMsg");
+      if (el) el.textContent = msg;
+    }
+
+    async function signInWithGoogle() {
+      if (!auth) {
+        setAuthMessage("خدمة المصادقة غير مهيأة.");
+        return;
+      }
+      const btn = document.getElementById("btnGoogleSignIn");
+      btn.disabled = true;
+      setAuthMessage("جاري فتح نافذة تسجيل الدخول بحساب قوقل...");
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        const res = await auth.signInWithPopup(provider);
+        const email = res && res.user && res.user.email ? res.user.email.toLowerCase() : "";
+        if (email) {
+          currentUser = email;
+          safeSetStorage("ezo_verified_email_v1", currentUser);
+          enterCustomerApp();
+        }
+      } catch (err) {
+        setAuthMessage("تعذر الدخول بحساب قوقل: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("sendOtpForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!window.emailjs) {
+        setAuthMessage("تعذر تحميل خدمة إرسال البريد EmailJS.");
+        return;
+      }
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      if (!email) return;
+
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      const btn = document.getElementById("btnSendOtp");
+
+      btn.disabled = true;
+      btn.textContent = "جاري إرسال الرمز...";
+      setAuthMessage("جاري إرسال رمز التحقق إلى بريدك الإلكتروني...");
+
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: email,
+          email: email,
+          user_email: email,
+          code: code,
+          otp: code,
+          passcode: code,
+          verification_code: code
+        });
+
+        pendingOtpCode = code;
+        pendingOtpEmail = email;
+        otpExpiresAt = Date.now() + 10 * 60 * 1000;
+
+        document.getElementById("otpVerifyBox").classList.remove("hidden");
+        document.getElementById("otpInput").value = "";
+        document.getElementById("otpInput").focus();
+        setAuthMessage("تم إرسال رمز التحقق إلى (" + email + "). تحقق من صندوق الوارد أو الرسائل غير المرغوب فيها (Spam).");
+      } catch (err) {
+        setAuthMessage("تعذر إرسال الرمز: " + (err && (err.text || err.message) ? (err.text || err.message) : "تحقق من إعدادات EmailJS"));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "إرسال رمز التحقق إلى البريد";
+      }
+    });
+
+    function verifyOtpCode() {
+      const entered = document.getElementById("otpInput").value.trim();
+      if (!pendingOtpCode || !pendingOtpEmail) {
+        setAuthMessage("يرجى إرسال رمز التحقق أولاً.");
+        return;
+      }
+      if (Date.now() > otpExpiresAt) {
+        pendingOtpCode = "";
+        setAuthMessage("انتهت صلاحية الرمز. أعد إرسال رمز جديد.");
+        return;
+      }
+      if (entered !== pendingOtpCode) {
+        setAuthMessage("رمز التحقق غير صحيح. تأكد من الرمز المرسل إلى بريدك.");
+        return;
+      }
+
+      currentUser = pendingOtpEmail;
+      pendingOtpCode = "";
+      safeSetStorage("ezo_verified_email_v1", currentUser);
+      setAuthMessage("تم التحقق بنجاح! جاري فتح المتجر...");
+      enterCustomerApp();
     }
 
     async function fetchOrdersFromFirestore() {
@@ -711,51 +832,15 @@
       initRoute();
     }
 
-    function setAuthMode(mode) {
-      authMode = mode;
-      document.getElementById("modeSignup").classList.toggle("active", mode === "signup");
-      document.getElementById("modeLogin").classList.toggle("active", mode === "login");
-      document.getElementById("passLabel").textContent = mode === "signup" ? "إنشاء كلمة سر *" : "كلمة السر *";
-      document.getElementById("authSubmitBtn").textContent = mode === "signup" ? "إنشاء كلمة السر ودخول المتجر" : "دخول المتجر";
-    }
-
-    function quickGoogleFill() {
-      const box = document.getElementById("authEmail");
-      if (!box.value.trim()) {
-        box.value = "customer.google@gmail.com";
-      } else if (!box.value.includes("@")) {
-        box.value = box.value.trim() + "@gmail.com";
-      }
-      document.getElementById("authPass").focus();
-    }
-
-    document.getElementById("authForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("authPass").value;
-      const found = users.find((u) => u.email === email);
-
-      if (authMode === "signup") {
-        if (found) found.pass = pass;
-        else users.push({ email, pass });
-        safeSetStorage("ezo_users_v5", JSON.stringify(users));
-        currentUser = email;
-        safeSetStorage("ezo_active_user_v5", currentUser);
-        enterCustomerApp();
-      } else {
-        if (!found || found.pass !== pass) {
-          alert("بيانات الدخول أو كلمة السر غير صحيحة.");
-          return;
-        }
-        currentUser = email;
-        safeSetStorage("ezo_active_user_v5", currentUser);
-        enterCustomerApp();
-      }
-    });
-
-    function logoutUser() {
+    async function logoutUser() {
+      try {
+        if (auth) await auth.signOut();
+      } catch (e) {}
       currentUser = "";
-      safeRemoveStorage("ezo_active_user_v5");
+      pendingOtpCode = "";
+      safeRemoveStorage("ezo_verified_email_v1");
+      document.getElementById("otpVerifyBox")?.classList.add("hidden");
+      setAuthMessage("");
       initRoute();
     }
 
@@ -1085,9 +1170,20 @@
       }
     }
 
+    if (auth) {
+      auth.onAuthStateChanged((user) => {
+        if (user && user.email) {
+          currentUser = user.email.toLowerCase();
+          safeSetStorage("ezo_verified_email_v1", currentUser);
+          initRoute();
+        }
+      });
+    }
+
     window.addEventListener("hashchange", initRoute);
     window.addEventListener("DOMContentLoaded", initRoute);
     initRoute();
   </script>
 </body>
 </html>
+ 
