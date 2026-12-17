@@ -57,7 +57,7 @@
     }
 
     .container {
-      max-width: 540px;
+      max-width: 640px;
       margin: 28px auto;
       padding: 0 14px;
     }
@@ -68,12 +68,19 @@
       border-radius: 16px;
       padding: 22px;
       box-shadow: 0 10px 28px rgba(136, 19, 42, 0.08);
+      margin-bottom: 18px;
     }
 
     h2 {
       margin: 0 0 8px;
       color: var(--crimson-dark);
       font-size: 1.25rem;
+    }
+
+    h3 {
+      margin: 18px 0 10px;
+      color: var(--crimson-dark);
+      font-size: 1.05rem;
     }
 
     p.hint {
@@ -94,16 +101,17 @@
       font-size: 0.9rem;
     }
 
-    input {
+    input, select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border: 1px solid #d9aeb8;
       border-radius: 10px;
       font-size: 1rem;
       outline: none;
+      background: #fff;
     }
 
-    input:focus {
+    input:focus, select:focus {
       border-color: var(--crimson);
       box-shadow: 0 0 0 3px rgba(185, 28, 60, 0.12);
     }
@@ -132,6 +140,67 @@
     .btn-secondary {
       background: #6b4c53;
       margin-top: 10px;
+    }
+
+    .btn-small {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger {
+      background: #b91c1c;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--crimson-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--crimson-dark);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: #5b464c;
+      margin-top: 4px;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fffafb;
+    }
+
+    .item-title {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-meta {
+      font-size: 0.85rem;
+      color: #5b464c;
+      margin-top: 3px;
     }
 
     .msg {
@@ -195,10 +264,10 @@
       <div id="otp-status" class="msg"></div>
     </section>
 
-    <!-- شاشة دخول الإدارة (#/ezo-vault-8842): كلمة السر ظاهرة مباشرة -->
+    <!-- شاشة دخول الإدارة (#/ezo-vault-8842) -->
     <section id="view-admin-login" class="card hidden">
       <h2>تسجيل دخول الإدارة</h2>
-      <p class="hint">أدخل كلمة سر الإدارة للوصول إلى لوحة التحكم.</p>
+      <p class="hint">أدخل كلمة سر الإدارة للوصول إلى لوحة تحكم EZO STOR.</p>
 
       <div class="field">
         <label for="admin-password">كلمة سر الإدارة</label>
@@ -217,7 +286,37 @@
     <!-- لوحة الإدارة بعد التحقق من كلمة السر -->
     <section id="view-admin-vault" class="card hidden">
       <h2>لوحة إدارة EZO STOR</h2>
-      <p class="hint">تم التحقق بنجاح. يمكنك الآن إدارة المتجر والطلبات.</p>
+      <p class="hint">تم التحقق بنجاح. يمكنك إضافة المنتجات وإدارة الطلبات.</p>
+
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-num" id="stat-products">0</div>
+          <div class="stat-label">عدد المنتجات</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-orders">0</div>
+          <div class="stat-label">إجمالي الطلبات</div>
+        </div>
+      </div>
+
+      <h3>إضافة منتج أو عرض جديد</h3>
+      <div class="field">
+        <label for="prod-name">اسم المنتج / الباقة</label>
+        <input type="text" id="prod-name" placeholder="مثال: باقة 700 جوهرة" />
+      </div>
+      <div class="field">
+        <label for="prod-price">السعر</label>
+        <input type="text" id="prod-price" placeholder="مثال: 15$" />
+      </div>
+      <button onclick="addProduct()">إضافة المنتج</button>
+      <div id="admin-action-msg" class="msg"></div>
+
+      <h3>قائمة المنتجات الحالية</h3>
+      <div id="products-list"></div>
+
+      <h3>الطلبات</h3>
+      <div id="orders-list"></div>
+
       <button class="btn-secondary" onclick="handleAdminLogout()">تسجيل الخروج</button>
     </section>
   </main>
@@ -227,6 +326,8 @@
     const EMAILJS_TEMPLATE_ID = "template_44zzryj";
     const ADMIN_SECRET = "Almoez125$";
     const ADMIN_AUTH_KEY = "ezo_stor_admin_verified";
+    const PRODUCTS_KEY = "ezo_stor_products";
+    const ORDERS_KEY = "ezo_stor_orders";
     const ADMIN_ROUTE = "#/ezo-vault-8842";
     const SHOP_ROUTE = "#/shop-zone";
 
@@ -303,6 +404,129 @@
       }
     }
 
+    function getProducts() {
+      try {
+        return JSON.parse(localStorage.getItem(PRODUCTS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveProducts(items) {
+      localStorage.setItem(PRODUCTS_KEY, JSON.stringify(items));
+    }
+
+    function getOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrders(items) {
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(items));
+    }
+
+    function addProduct() {
+      const nameEl = document.getElementById("prod-name");
+      const priceEl = document.getElementById("prod-price");
+      const msgEl = document.getElementById("admin-action-msg");
+      const name = nameEl.value.trim();
+      const price = priceEl.value.trim();
+
+      msgEl.className = "msg";
+      if (!name || !price) {
+        msgEl.classList.add("error");
+        msgEl.textContent = "يرجى إدخال اسم المنتج والسعر.";
+        return;
+      }
+
+      const products = getProducts();
+      products.unshift({
+        id: Date.now(),
+        name,
+        price
+      });
+      saveProducts(products);
+
+      nameEl.value = "";
+      priceEl.value = "";
+      msgEl.classList.add("ok");
+      msgEl.textContent = "تمت إضافة المنتج بنجاح.";
+      renderAdminData();
+    }
+
+    function deleteProduct(id) {
+      const updated = getProducts().filter((p) => p.id !== id);
+      saveProducts(updated);
+      renderAdminData();
+    }
+
+    function updateOrderStatus(id, status) {
+      const updated = getOrders().map((o) => (o.id === id ? { ...o, status } : o));
+      saveOrders(updated);
+      renderAdminData();
+    }
+
+    function renderAdminData() {
+      const products = getProducts();
+      const orders = getOrders();
+
+      document.getElementById("stat-products").textContent = products.length;
+      document.getElementById("stat-orders").textContent = orders.length;
+
+      const prodListEl = document.getElementById("products-list");
+      if (products.length === 0) {
+        prodListEl.innerHTML = `<p class="hint">لا توجد منتجات مضافة حالياً.</p>`;
+      } else {
+        prodListEl.innerHTML = products
+          .map(
+            (p) => `
+          <div class="list-item">
+            <div>
+              <div class="item-title">${escapeHtml(p.name)}</div>
+              <div class="item-meta">السعر: ${escapeHtml(p.price)}</div>
+            </div>
+            <button class="btn-small btn-danger" onclick="deleteProduct(${p.id})">حذف</button>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      const ordersListEl = document.getElementById("orders-list");
+      if (orders.length === 0) {
+        ordersListEl.innerHTML = `<p class="hint">لا توجد طلبات مسجلة حالياً.</p>`;
+      } else {
+        ordersListEl.innerHTML = orders
+          .map(
+            (o) => `
+          <div class="list-item">
+            <div>
+              <div class="item-title">${escapeHtml(o.customer || "زبون")} — ${escapeHtml(o.item || "")}</div>
+              <div class="item-meta">الحالة الحالية: ${escapeHtml(o.status || "قيد الانتظار")}</div>
+            </div>
+            <select style="width:auto;" onchange="updateOrderStatus(${o.id}, this.value)">
+              <option value="قيد الانتظار" ${o.status === "قيد الانتظار" ? "selected" : ""}>قيد الانتظار</option>
+              <option value="مكتمل" ${o.status === "مكتمل" ? "selected" : ""}>مكتمل</option>
+              <option value="ملغي" ${o.status === "ملغي" ? "selected" : ""}>ملغي</option>
+            </select>
+          </div>
+        `
+          )
+          .join("");
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function handleAdminLogin() {
       const passInput = document.getElementById("admin-password");
       const msgEl = document.getElementById("admin-login-msg");
@@ -344,6 +568,7 @@
         const isAuthed = sessionStorage.getItem(ADMIN_AUTH_KEY) === "1";
         if (isAuthed) {
           document.getElementById("view-admin-vault").classList.remove("hidden");
+          renderAdminData();
         } else {
           const loginView = document.getElementById("view-admin-login");
           loginView.classList.remove("hidden");
